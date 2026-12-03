@@ -577,6 +577,13 @@ footer {
         display: none !important;
     }
 
+    /* Participate: senza "How to Participate" non serve la seconda linea divisoria */
+    #howToParticipate[hidden] + div {
+        border-top: none !important;
+        margin-top: 0 !important;
+        padding-top: 0 !important;
+    }
+
     .mobile-toggle {
         display: none;
         background: none;
@@ -1568,6 +1575,11 @@ footer {
     height: auto;
 }
 
+/* People: foto di gruppo intera, così si vedono tutti */
+.image-banner--people img {
+    height: auto;
+}
+
 /* Resources: fascia ritagliata sul tavolo da biliardo */
 .image-banner--resources {
     height: clamp(240px, 45vh, 460px);
@@ -1880,11 +1892,11 @@ footer {
                 <div class="gallery-item-overlay"><span>+</span></div>
             </div>
              <div class="gallery-item" onclick="openLightbox(this)">
-                <img src="signal-2026-07-28-13-37-30-302_006.jpg" alt="Research">
+                <img src="tmss.png" alt="Research">
                 <div class="gallery-item-overlay"><span>+</span></div>
             </div>
             <div class="gallery-item" onclick="openLightbox(this)">
-                <img src="signal-2026-07-28-13-37-30-302_007.jpg" alt="Research">
+                <img src="tmssss.png" alt="Research">
                 <div class="gallery-item-overlay"><span>+</span></div>
             </div>
             <div class="gallery-item" onclick="openLightbox(this)">
@@ -1942,10 +1954,8 @@ footer {
 
 <!-- PEOPLE PAGE -->
 <div id="people" class="page">
-    <section class="video-divider" style="margin-bottom: 3rem;">
-        <video autoplay loop muted playsinline preload="metadata" loading="lazy">
-            <source src="people-video.mp4" type="video/mp4">
-        </video>
+    <section class="image-banner image-banner--people" style="margin-bottom: 3rem;">
+        <img src="labteam.jpg" alt="Group photo of the lab team at the Faculty of Psychology and Educational Sciences, University of Coimbra">
     </section>
             
             <div class="team-member pi">
@@ -2416,7 +2426,7 @@ footer {
                     </div>
                     
                     <div class="pub-actions">
-                        <a href="Precise functional connections from the dorsal anterior ci...rtex to the intuitive physics network in the human brain.pdf" class="btn-action" download>
+                        <a href="Precise functional connections from the dorsal anterior cingulate cortex to the intuitive physics network in the human brain.pdf" class="btn-action" download>
                             <img src="freccia.png" alt="PDF" style="width: 20px; height: 20px; vertical-align: middle; margin-right: 5px;"> Download PDF
                         </a>
                         <a href="https://scholar.google.com/citations?user=aPwpIY0AAAAJ" class="btn-action" target="_blank">
@@ -2443,7 +2453,7 @@ footer {
                     </div>
                     
                     <div class="pub-actions">
-                        <a href="What tool representation_intuitive physics_and action have in common_The brain's first-person physics engine.pdf" class="btn-action" download>
+                        <a href="What tool representation  intuitive physics  and action have in common  The brain s first-person physics engine.pdf" class="btn-action" download>
                             <img src="freccia.png" alt="PDF" style="width: 20px; height: 20px; vertical-align: middle; margin-right: 5px;"> Download PDF
                         </a>
                         <a href="https://scholar.google.com/citations?user=aPwpIY0AAAAJ" class="btn-action" target="_blank">
@@ -2575,7 +2585,7 @@ footer {
                     </div>
                     
                     <div class="pub-actions">
-                        <a href="Knowledge of Objects' Physical Properties Implicitly Guides Attention During Visual Search.pdf" class="btn-action" download>
+                        <a href="Knowledge of Objects’ Physical Properties Implicitly Guides Attention During Visual Search.pdf" class="btn-action" download>
                             <img src="freccia.png" alt="PDF" style="width: 20px; height: 20px; vertical-align: middle; margin-right: 5px;"> Download PDF
                         </a>
                         <a href="https://scholar.google.com/citations?user=aPwpIY0AAAAJ" class="btn-action" target="_blank">
@@ -3603,7 +3613,7 @@ footer {
                     * Replace every [text in square brackets] with your study's details.
                     * To SHOW a study on the website: delete the word  hidden  from its first line.
                     * To HIDE it again: put the word  hidden  back.
-                    * When no study is shown, the "No Active Studies" message appears by itself.
+                    * When no study is shown, the "We're Currently Full" message appears by itself.
                     ==================================================================
                 -->
                 <div id="activeStudiesContainer" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 2rem; margin-bottom: 2rem;">
@@ -3700,13 +3710,13 @@ footer {
                     </div>
                     <!-- STUDY 2 - END -->
 
-                    <!-- NO ACTIVE STUDIES: shown automatically when every study card is hidden. Do not edit. -->
+                    <!-- STUDIES FULL MESSAGE: shown automatically when every study card is hidden. -->
                     <div id="noStudiesPlaceholder" style="grid-column: 1 / -1; text-align: center; padding: 4rem 2rem; background: rgba(255, 255, 255, 0.03); border-radius: 16px; border: 2px dashed rgba(212, 165, 116, 0.3);">
                         <h4 style="color: #d4a574; font-size: 1.5rem; font-weight: 300; margin-bottom: 1rem;">
-                            No Active Studies at This Time
+                            We're Currently Full
                         </h4>
                         <p style="color: #94a3b8; font-size: 1rem; max-width: 600px; margin: 0 auto;">
-                            We are currently between recruitment cycles. Check back soon or <a href="mailto:dynamic.perception.lab.coimbra@gmail.com" style="color: #d4a574; text-decoration: none;">contact us</a> to be notified when new studies become available.
+                            Thank you for your interest! For now we have all the participants we need. Check back soon, or <a href="mailto:dynamic.perception.lab.coimbra@gmail.com" style="color: #d4a574; text-decoration: none;">contact us</a> to be notified when new spots open up.
                         </p>
                     </div>
 
@@ -3801,7 +3811,7 @@ footer {
 <div id="contacts" class="page">
     <!-- Foto Coimbra (alta qualità, senza banner) -->
     <div class="coimbra-hero">
-        <img src="coimbra-contacts.webp" alt="Coimbra, Portugal">
+        <img src="coimbra.png" alt="Coimbra, Portugal">
         <div class="coimbra-overlay">
             <h1>Visit Our Lab in Coimbra, Portugal</h1>
             <p>University of Coimbra • Department of Psychology</p>
@@ -4018,7 +4028,7 @@ footer {
     }
     // ===== PARTICIPATE: card degli studi =====
     // Per ogni card costruisce il link "Express Interest" dal titolo dello studio,
-    // e mostra il messaggio "No Active Studies" se tutte le card sono nascoste (hidden).
+    // e mostra il messaggio "We're Currently Full" se tutte le card sono nascoste (hidden).
     const LAB_EMAIL = 'dynamic.perception.lab.coimbra@gmail.com';
 
     function setupStudyCards() {
