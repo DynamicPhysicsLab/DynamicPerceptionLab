@@ -287,10 +287,8 @@ footer {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: center;
+    object-position: center 65%;  /* inquadra la città e il fiume */
     /* NESSUN filtro! Qualità originale! */
-    image-rendering: -webkit-optimize-contrast;
-    image-rendering: crisp-edges;
 }
 
 .coimbra-overlay {
@@ -449,90 +447,54 @@ footer {
     /* ============================================ */
 
     header {
-        background: linear-gradient(135deg, #1f2937 0%, #111827 100%);
-        border-bottom: 2px solid var(--accent);
+        background: var(--page-bg);
+        border-bottom: 2px solid var(--page-accent);
         position: sticky;
         top: 0;
         z-index: 1000;
         box-shadow: 0 4px 20px rgba(0,0,0,0.3);
         transition: all 0.3s ease;  /* NUOVO: transizione smooth */
     }
-    /* 🏠 HOME - Menu grigio elegante */
-#home ~ header,
-#home.active ~ header {
-    background: linear-gradient(135deg, #2c3e50 0%, #1a252f 100%);
-    border-bottom-color: #5dbfbe;
-}
+    /* ===== COLORE DEL MENU = COLORE DELLA PAGINA APERTA =====
+       Lo script (showPage) scrive su <body data-page="..."> quale pagina è aperta;
+       qui ogni pagina definisce lo sfondo e il colore d'accento usati da
+       barra del menu, menu a tendina su mobile e icona del menu. */
+    body {
+        --page-bg: linear-gradient(135deg, #2c3e50 0%, #1a252f 100%);  /* HOME */
+        --page-accent: #5dbfbe;
+        --page-accent-text: #ffffff;
+    }
+    body[data-page="people"] {
+        --page-bg: linear-gradient(135deg, #2d3561 0%, #1f2847 100%);
+        --page-accent: #7b68ee;
+        --page-accent-text: #ffffff;
+    }
+    body[data-page="research"] {
+        --page-bg: linear-gradient(135deg, #2a1f0e 0%, #1a1208 100%);
+        --page-accent: #d4a574;
+        --page-accent-text: #1a1208;
+    }
+    body[data-page="publications"] {
+        --page-bg: linear-gradient(135deg, #0d1f2d 0%, #071520 100%);
+        --page-accent: #60a5fa;
+        --page-accent-text: #071520;
+    }
+    body[data-page="ongoing"] {  /* pagina PARTICIPATE */
+        --page-bg: linear-gradient(135deg, #1a1612 0%, #0d0b09 100%);
+        --page-accent: #d4a574;
+        --page-accent-text: #0d0b09;
+    }
+    body[data-page="participate"] {  /* pagina RESOURCES */
+        --page-bg: linear-gradient(135deg, #0f2537 0%, #071824 100%);
+        --page-accent: #2c7fb8;
+        --page-accent-text: #ffffff;
+    }
+    body[data-page="contacts"] {
+        --page-bg: linear-gradient(135deg, #0f1729 0%, #08101a 100%);
+        --page-accent: #60a5fa;
+        --page-accent-text: #08101a;
+    }
 
-/* 👥 PEOPLE - Menu blu-viola */
-#people.active ~ header {
-    background: linear-gradient(135deg, #2d3561 0%, #1f2847 100%);
-    border-bottom-color: #7b68ee;
-}
-
-#people.active ~ header .logo-text {
-    background: linear-gradient(135deg, #7b68ee, #4a5899);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-}
-
-/* 🔬 RESEARCH - Menu scuro dorato */
-#research.active ~ header {
-    background: linear-gradient(135deg, #2a2a2a 0%, #1f1f1f 100%);
-    border-bottom-color: #d4a574;
-}
-
-#research.active ~ header .logo-text {
-    background: linear-gradient(135deg, #d4a574, #8b6f47);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-}
-
-/* 📚 PUBLICATIONS - Menu bianco-nero */
-#publications.active ~ header {
-    background: linear-gradient(135deg, #0d1f2d 0%, #071520 100%);
-    border-bottom-color: #60a5fa;
-}
-
-#publications.active ~ header .logo-text {
-    background: linear-gradient(135deg, #ffffff, #f0f0f0);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-}
-
-/* 🎯 PARTICIPATE - Menu blu scuro */
-#participate.active ~ header {
-    background: linear-gradient(135deg, #0f2537 0%, #071824 100%);
-    border-bottom-color: #2c7fb8;
-}
-
-#participate.active ~ header .logo-text {
-    background: linear-gradient(135deg, #2c7fb8, #1e5a8e);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-}
-/* ✨ ONGOING - Menu oro elegante (identico a RESEARCH) */
-#ongoing.active ~ header {
-    background: linear-gradient(135deg, #1a1612 0%, #0d0b09 100%);
-    border-bottom-color: #d4a574;
-}
-
-#ongoing.active ~ header .logo-text {
-    background: linear-gradient(135deg, #d4a574, #b8916a);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-}
-/* 📧 CONTACTS - Menu verde */
-#contacts.active ~ header {
-    background: linear-gradient(135deg, #0f2e1e 0%, #081a11 100%);
-    border-bottom-color: #10b981;
-}
-
-#contacts.active ~ header .logo-text {
-    background: linear-gradient(135deg, #10b981, #059669);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-}
     .header-content {
         max-width: 1400px;
         margin: 0 auto;
@@ -588,7 +550,7 @@ footer {
         left: 50%;
         width: 0;
         height: 2px;
-        background: var(--accent);
+        background: var(--page-accent);
         transition: all 0.3s ease;
         transform: translateX(-50%);
     }
@@ -598,14 +560,21 @@ footer {
     }
 
     nav a:hover {
-        background: rgba(93, 191, 190, 0.1);
-        color: var(--accent);
+        background: rgba(255, 255, 255, 0.06);
+        background: color-mix(in srgb, var(--page-accent) 12%, transparent);
+        color: var(--page-accent);
         transform: translateY(-2px);
     }
 
+    /* pulsante della pagina attiva: colore d'accento della pagina */
     nav a.active {
-        background: var(--accent);
-        color: white;
+        background: var(--page-accent);
+        color: var(--page-accent-text);
+    }
+
+    /* nascondi davvero gli elementi con l'attributo hidden (es. card degli studi) */
+    [hidden] {
+        display: none !important;
     }
 
     .mobile-toggle {
@@ -624,7 +593,7 @@ footer {
         position: absolute;
         height: 3px;
         width: 100%;
-        background: var(--accent);
+        background: var(--page-accent);
         border-radius: 3px;
         opacity: 1;
         left: 0;
@@ -1348,10 +1317,10 @@ footer {
         top: 100%;
         left: 0;
         width: 100%;
-        background: linear-gradient(135deg, #1f2937 0%, #111827 100%);
+        background: var(--page-bg);
         padding: 1.5rem;
         box-shadow: 0 10px 30px rgba(0,0,0,0.5);
-        border-top: 2px solid var(--accent);
+        border-top: 2px solid var(--page-accent);
         gap: 0;
     }
 
@@ -1362,7 +1331,8 @@ footer {
     nav a {
         display: block;
         padding: 1.2rem;
-        border-bottom: 1px solid rgba(93, 191, 190, 0.2);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        border-bottom: 1px solid color-mix(in srgb, var(--page-accent) 25%, transparent);
     }
 
     nav a::after {
@@ -1754,7 +1724,7 @@ footer {
 }
 </style>
 </head>
-<body>
+<body data-page="home">
 
 <a href="#home" class="skip-link">Skip to content</a>
 
@@ -1800,9 +1770,9 @@ footer {
         <section class="section">
             <h2 class="section-title">Dynamic Perception in Action</h2>
             <div class="image-grid">
-            <img src="jf.jpg" alt="Physical prediction" style="cursor: pointer;" onclick="openLightbox(21)">
-            <img src="female.jpg" alt="Stability and balance" style="cursor: pointer;" onclick="openLightbox(22)">
-            <img src="lsb.jpg" alt="Structural dynamics" style="cursor: pointer;" onclick="openLightbox(23)">
+            <img src="jf.jpg" alt="Physical prediction" style="cursor: pointer;" onclick="openLightbox(this)">
+            <img src="female.jpg" alt="Stability and balance" style="cursor: pointer;" onclick="openLightbox(this)">
+            <img src="lsb.jpg" alt="Structural dynamics" style="cursor: pointer;" onclick="openLightbox(this)">
         </div>
         </section>
         
@@ -1818,7 +1788,7 @@ footer {
             <p style="font-size: 1.05rem; color: #f1f5f9; margin-bottom: 2.5rem;">Meet the people behind the research.</p>
             <div style="display: flex; flex-wrap: wrap; gap: 2rem; justify-content: center;">
                 <div style="text-align: center; width: 130px;">
-                    <img src="jason-fischer.png" alt="Dr. Jason Fischer" style="width: 110px; height: 110px; border-radius: 50%; object-fit: cover; border: 3px solid var(--accent); margin-bottom: 0.8rem;">
+                    <img src="JF_pic.png" alt="Dr. Jason Fischer" style="width: 110px; height: 110px; border-radius: 50%; object-fit: cover; border: 3px solid var(--accent); margin-bottom: 0.8rem;">
                     <p style="color: #f1f5f9; font-size: 0.9rem; margin: 0;">Dr. Jason Fischer</p>
                 </div>
                 <div style="text-align: center; width: 130px;">
@@ -1889,84 +1859,72 @@ footer {
         </p>
 
         <div class="gallery-grid">
-            <div class="gallery-item" onclick="openLightbox(1)">
+            <div class="gallery-item" onclick="openLightbox(this)">
                 <img src="p.jpg" alt="Experiment">
                 <div class="gallery-item-overlay"><span>+</span></div>
             </div>
-            <div class="gallery-item" onclick="openLightbox(2)">
+            <div class="gallery-item" onclick="openLightbox(this)">
                 <img src="pat.jpg" alt="Lab setup">
                 <div class="gallery-item-overlay"><span>+</span></div>
             </div>
-            <div class="gallery-item" onclick="openLightbox(3)">
+            <div class="gallery-item" onclick="openLightbox(this)">
                 <img src="Stimuli_v2.png" alt="Stimuli">
                 <div class="gallery-item-overlay"><span>+</span></div>
             </div>
-            <div class="gallery-item" onclick="openLightbox(4)">
+            <div class="gallery-item" onclick="openLightbox(this)">
                 <img src="pos.jpg" alt="Research">
                 <div class="gallery-item-overlay"><span>+</span></div>
             </div>
-            <div class="gallery-item" onclick="openLightbox(5)">
+            <div class="gallery-item" onclick="openLightbox(this)">
                 <img src="signal-2026-07-28-13-37-30-302_002.jpg" alt="Data">
                 <div class="gallery-item-overlay"><span>+</span></div>
             </div>
-             <div class="gallery-item" onclick="openLightbox(6)">
+             <div class="gallery-item" onclick="openLightbox(this)">
                 <img src="signal-2026-07-28-13-37-30-302_006.jpg" alt="Research">
                 <div class="gallery-item-overlay"><span>+</span></div>
             </div>
-            <div class="gallery-item" onclick="openLightbox(7)">
+            <div class="gallery-item" onclick="openLightbox(this)">
                 <img src="signal-2026-07-28-13-37-30-302_007.jpg" alt="Research">
                 <div class="gallery-item-overlay"><span>+</span></div>
             </div>
-            <div class="gallery-item" onclick="openLightbox(8)">
+            <div class="gallery-item" onclick="openLightbox(this)">
                 <img src="WhatsApp Image 2026-07-28 at 14.37.22 (1).jpeg" alt="Research">
                 <div class="gallery-item-overlay"><span>+</span></div>
             </div>
-            <div class="gallery-item" onclick="openLightbox(9)">
-                <img src="WhatsApp Image 2026-07-28 at 14.37.22 (2).jpeg" alt="Research">
-                <div class="gallery-item-overlay"><span>+</span></div>
-            </div>
-            <div class="gallery-item" onclick="openLightbox(10)">
+            <div class="gallery-item" onclick="openLightbox(this)">
                 <img src="aud.jpg" alt="Experiment">
                 <div class="gallery-item-overlay"><span>+</span></div>
             </div>
-            <div class="gallery-item" onclick="openLightbox(11)">
+            <div class="gallery-item" onclick="openLightbox(this)">
                 <img src="child.jpg" alt="Lab setup">
                 <div class="gallery-item-overlay"><span>+</span></div>
             </div>
-            <div class="gallery-item" onclick="openLightbox(12)">
+            <div class="gallery-item" onclick="openLightbox(this)">
                 <img src="clas.jpg" alt="Stimuli">
                 <div class="gallery-item-overlay"><span>+</span></div>
             </div>
-            <div class="gallery-item" onclick="openLightbox(13)">
+            <div class="gallery-item" onclick="openLightbox(this)">
                 <img src="jclas.jpg" alt="Research">
                 <div class="gallery-item-overlay"><span>+</span></div>
             </div>
-            <div class="gallery-item" onclick="openLightbox(14)">
+            <div class="gallery-item" onclick="openLightbox(this)">
                 <img src="jcolor.jpg" alt="Data">
                 <div class="gallery-item-overlay"><span>+</span></div>
             </div>
-             <div class="gallery-item" onclick="openLightbox(15)">
-                <img src="jmsm.jpeg" alt="Research">
-                <div class="gallery-item-overlay"><span>+</span></div>
-            </div>
-            <div class="gallery-item" onclick="openLightbox(16)">
+            <div class="gallery-item" onclick="openLightbox(this)">
                 <img src="jtms.jpg" alt="Research">
                 <div class="gallery-item-overlay"><span>+</span></div>
             </div>
-            <div class="gallery-item" onclick="openLightbox(17)">
+            <div class="gallery-item" onclick="openLightbox(this)">
                 <img src="poster.jpg" alt="Research">
                 <div class="gallery-item-overlay"><span>+</span></div>
             </div>
-            <div class="gallery-item" onclick="openLightbox(18)">
+            <div class="gallery-item" onclick="openLightbox(this)">
                 <img src="posterm.jpeg" alt="Research">
                 <div class="gallery-item-overlay"><span>+</span></div>
             </div>
-            <div class="gallery-item" onclick="openLightbox(19)">
+            <div class="gallery-item" onclick="openLightbox(this)">
                 <img src="saw.jpg" alt="Research">
-                <div class="gallery-item-overlay"><span>+</span></div>
-            </div>
-            <div class="gallery-item" onclick="openLightbox(20)">
-                <img src="tmsss.jpg" alt="Research">
                 <div class="gallery-item-overlay"><span>+</span></div>
             </div>
             
@@ -1991,7 +1949,7 @@ footer {
     </section>
             
             <div class="team-member pi">
-                <img src="jason-fischer.png" alt="Dr. Jason Fischer">
+                <img src="JF_pic.png" alt="Dr. Jason Fischer">
                 <div class="member-info">
                     <h3>Dr. Jason Fischer</h3>
                     <p class="role">Principal Investigator</p>
@@ -3637,96 +3595,113 @@ footer {
                 </div>
 
                 <!-- Studies Grid -->
+                <!--
+                    ==================================================================
+                    HOW TO EDIT THE STUDY CARDS
+                    (full instructions: lab guide "How to post a study on the Participate page")
+                    * Each study is the block between "STUDY N - START" and "STUDY N - END".
+                    * Replace every [text in square brackets] with your study's details.
+                    * To SHOW a study on the website: delete the word  hidden  from its first line.
+                    * To HIDE it again: put the word  hidden  back.
+                    * When no study is shown, the "No Active Studies" message appears by itself.
+                    ==================================================================
+                -->
                 <div id="activeStudiesContainer" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 2rem; margin-bottom: 2rem;">
-                    
-                    <!-- STUDY 1 - TEMPLATE -->
-                    <div style="background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(212, 165, 116, 0.3); border-radius: 16px; padding: 2.5rem; border-left: 4px solid #d4a574; transition: all 0.3s ease;" onmouseover="this.style.transform='translateY(-5px)'; this.style.boxShadow='0 12px 35px rgba(212, 165, 116, 0.3)';" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='none';">
+
+                    <!-- STUDY 1 - START -->
+                    <div class="study-card" hidden style="background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(212, 165, 116, 0.3); border-radius: 16px; padding: 2.5rem; border-left: 4px solid #d4a574; transition: all 0.3s ease;" onmouseover="this.style.transform='translateY(-5px)'; this.style.boxShadow='0 12px 35px rgba(212, 165, 116, 0.3)';" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='none';">
                         <!-- Status Badge -->
                         <div style="display: inline-block; background: rgba(212, 165, 116, 0.2); color: #d4a574; border: 1px solid rgba(212, 165, 116, 0.5); padding: 0.4rem 1rem; border-radius: 8px; font-size: 0.75rem; font-weight: 500; text-transform: uppercase; margin-bottom: 1.5rem;">
                             • Actively Recruiting
                         </div>
-                        
-                        <h4 style="color: #d4a574; font-size: 1.6rem; font-weight: 400; margin-bottom: 1rem;">
-                            Experiment 1
+
+                        <!-- Study title -->
+                        <h4 class="study-title" style="color: #d4a574; font-size: 1.6rem; font-weight: 400; margin-bottom: 1rem;">
+                            [Study title]
                         </h4>
-                        
+
                         <div style="color: #f1f5f9; font-size: 0.95rem; line-height: 1.8; margin-bottom: 1.5rem;">
                             <p style="margin-bottom: 1.2rem;">
-                                <strong style="color: #c9a57b;">Study Focus:</strong> x
+                                <strong style="color: #c9a57b;">Study Focus:</strong> [One or two sentences on what the study is about]
                             </p>
-                            
+
                             <!-- Details Box -->
                             <div style="padding: 1rem 0; border-bottom: 1px solid rgba(212, 165, 116, 0.2);">
                                 <div style="display: grid; gap: 0.8rem;">
-                                    <p style="margin: 0;"><strong style="color: #c9a57b;"> Duration:</strong> x</p>
-                                    <p style="margin: 0;"><strong style="color: #c9a57b;"> Location:</strong> x</p>
-                                    <p style="margin: 0;"><strong style="color: #c9a57b;"> Compensation:</strong> x</p>
-                                    <p style="margin: 0;"><strong style="color: #c9a57b;"> Requirements:</strong> x</p>
+                                    <p style="margin: 0;"><strong style="color: #c9a57b;">Duration:</strong> [e.g. 45 minutes]</p>
+                                    <p style="margin: 0;"><strong style="color: #c9a57b;">Location:</strong> [e.g. building and room, or Online]</p>
+                                    <p style="margin: 0;"><strong style="color: #c9a57b;">Compensation:</strong> [e.g. course credit (UC students) or a voucher]</p>
+                                    <p style="margin: 0;"><strong style="color: #c9a57b;">Requirements:</strong> [e.g. age 18 to 40, normal or corrected-to-normal vision]</p>
                                 </div>
                             </div>
-                            
+
                             <!-- Progress -->
                             <div style="padding: 0.5rem 0 0.5rem 1rem; border-left: 2px solid #d4a574;">
                                 <p style="margin: 0; font-size: 0.9rem; font-style: italic; color: #c9a57b;">
-                                     <strong>Progress:</strong> x participants enrolled
+                                    <strong>Progress:</strong> [number] participants enrolled
                                 </p>
                             </div>
                         </div>
-                        
-                        <a href="mailto:...?subject=Interest in Physical Prediction Study&body=Hi,%0A%0AI am interested in participating in the Physical Prediction in Dynamic Scenes study.%0A%0AName:%0AEmail:%0APhone:%0APreferred availability;" 
-                       style="display: inline-block; width: 100%; padding: 1rem; background: transparent; border: 2px solid #d4a574; color: #d4a574; text-decoration: none; border-radius: 10px; font-size: 1rem; font-weight: 500; text-align: center; transition: all 0.3s ease;"
-                       onmouseover="this.style.background='linear-gradient(135deg, #d4a574, #b8916a)'; this.style.color='white'; this.style.transform='translateY(-2px)'; this.style.boxShadow='0 8px 25px rgba(212, 165, 116, 0.5)';"
-                       onmouseout="this.style.background='transparent'; this.style.color='#d4a574'; this.style.transform='translateY(0)'; this.style.boxShadow='none';">
-                        Express Interest →
-                    </a>
-                    </div>
 
-                    <!-- STUDY 2 - TEMPLATE -->
-                    <div style="background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(212, 165, 116, 0.3); border-radius: 16px; padding: 2.5rem; border-left: 4px solid #fb923c; transition: all 0.3s ease;" onmouseover="this.style.transform='translateY(-5px)'; this.style.boxShadow='0 12px 35px rgba(212, 165, 116, 0.3)';" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='none';">
+                        <!-- Express Interest button: the e-mail is built automatically from the study title.
+                             Change data-email if replies should go to you instead of the lab address. -->
+                        <a class="express-interest" data-email="dynamic.perception.lab.coimbra@gmail.com" href="mailto:dynamic.perception.lab.coimbra@gmail.com"
+                           style="display: inline-block; width: 100%; padding: 1rem; background: transparent; border: 2px solid #d4a574; color: #d4a574; text-decoration: none; border-radius: 10px; font-size: 1rem; font-weight: 500; text-align: center; transition: all 0.3s ease;"
+                           onmouseover="this.style.background='linear-gradient(135deg, #d4a574, #b8916a)'; this.style.color='white'; this.style.transform='translateY(-2px)'; this.style.boxShadow='0 8px 25px rgba(212, 165, 116, 0.5)';"
+                           onmouseout="this.style.background='transparent'; this.style.color='#d4a574'; this.style.transform='translateY(0)'; this.style.boxShadow='none';">
+                            Express Interest →
+                        </a>
+                    </div>
+                    <!-- STUDY 1 - END -->
+
+                    <!-- STUDY 2 - START -->
+                    <div class="study-card" hidden style="background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(212, 165, 116, 0.3); border-radius: 16px; padding: 2.5rem; border-left: 4px solid #fb923c; transition: all 0.3s ease;" onmouseover="this.style.transform='translateY(-5px)'; this.style.boxShadow='0 12px 35px rgba(212, 165, 116, 0.3)';" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='none';">
                         <!-- Status Badge -->
                         <div style="display: inline-block; background: rgba(212, 165, 116, 0.2); color: #d4a574; border: 1px solid rgba(212, 165, 116, 0.5); padding: 0.4rem 1rem; border-radius: 8px; font-size: 0.75rem; font-weight: 500; text-transform: uppercase; margin-bottom: 1.5rem;">
                             • Actively Recruiting
                         </div>
-                        
-                        <h4 style="color: #d4a574; font-size: 1.6rem; font-weight: 400; margin-bottom: 1rem;">
-                            Experiment 2
+
+                        <!-- Study title -->
+                        <h4 class="study-title" style="color: #d4a574; font-size: 1.6rem; font-weight: 400; margin-bottom: 1rem;">
+                            [Study title]
                         </h4>
-                        
+
                         <div style="color: #f1f5f9; font-size: 0.95rem; line-height: 1.8; margin-bottom: 1.5rem;">
                             <p style="margin-bottom: 1.2rem;">
-                                <strong style="color: #c9a57b;">Study Focus:</strong> x
+                                <strong style="color: #c9a57b;">Study Focus:</strong> [One or two sentences on what the study is about]
                             </p>
+
                             <!-- Details Box -->
                             <div style="padding: 1rem 0; border-bottom: 1px solid rgba(212, 165, 116, 0.2);">
                                 <div style="display: grid; gap: 0.8rem;">
-                                    <p style="margin: 0;"><strong style="color: #c9a57b;"> Duration:</strong> x</p>
-                                    <p style="margin: 0;"><strong style="color: #c9a57b;"> Location:</strong> x</p>
-                                    <p style="margin: 0;"><strong style="color: #c9a57b;"> Compensation:</strong> x</p>
-                                    <p style="margin: 0;"><strong style="color: #c9a57b;"> Requirements:</strong> x</p>
+                                    <p style="margin: 0;"><strong style="color: #c9a57b;">Duration:</strong> [e.g. 45 minutes]</p>
+                                    <p style="margin: 0;"><strong style="color: #c9a57b;">Location:</strong> [e.g. building and room, or Online]</p>
+                                    <p style="margin: 0;"><strong style="color: #c9a57b;">Compensation:</strong> [e.g. course credit (UC students) or a voucher]</p>
+                                    <p style="margin: 0;"><strong style="color: #c9a57b;">Requirements:</strong> [e.g. age 18 to 40, normal or corrected-to-normal vision]</p>
                                 </div>
                             </div>
-                            
+
                             <!-- Progress -->
                             <div style="padding: 0.5rem 0 0.5rem 1rem; border-left: 2px solid #d4a574;">
                                 <p style="margin: 0; font-size: 0.9rem; font-style: italic; color: #c9a57b;">
-                                     <strong>Progress:</strong> x participants enrolled
+                                    <strong>Progress:</strong> [number] participants enrolled
                                 </p>
                             </div>
                         </div>
-                        
-                        <a href="mailto:...?subject=Interest in Physical Prediction Study&body=Hi,%0A%0AI am interested in participating in the Physical Prediction in Dynamic Scenes study.%0A%0AName:%0AEmail:%0APhone:%0APreferred availability;" 
-                       style="display: inline-block; width: 100%; padding: 1rem; background: transparent; border: 2px solid #d4a574; color: #d4a574; text-decoration: none; border-radius: 10px; font-size: 1rem; font-weight: 500; text-align: center; transition: all 0.3s ease;"
-                       onmouseover="this.style.background='linear-gradient(135deg, #d4a574, #b8916a)'; this.style.color='white'; this.style.transform='translateY(-2px)'; this.style.boxShadow='0 8px 25px rgba(212, 165, 116, 0.5)';"
-                       onmouseout="this.style.background='transparent'; this.style.color='#d4a574'; this.style.transform='translateY(0)'; this.style.boxShadow='none';">
-                        Express Interest →
-                    </a>
-                    </div>
 
-                    <!-- PLACEHOLDER - No Active Studies -->
-                    <!-- Uncomment this when NO studies are active, and comment out the study cards above -->
-                    <!--
-                    <div style="grid-column: 1 / -1; text-align: center; padding: 4rem 2rem; background: rgba(255, 255, 255, 0.03); border-radius: 16px; border: 2px dashed rgba(212, 165, 116, 0.3);">
-                        <div style="font-size: 4rem; margin-bottom: 1rem; opacity: 0.5;"></div>
+                        <!-- Express Interest button: the e-mail is built automatically from the study title.
+                             Change data-email if replies should go to you instead of the lab address. -->
+                        <a class="express-interest" data-email="dynamic.perception.lab.coimbra@gmail.com" href="mailto:dynamic.perception.lab.coimbra@gmail.com"
+                           style="display: inline-block; width: 100%; padding: 1rem; background: transparent; border: 2px solid #d4a574; color: #d4a574; text-decoration: none; border-radius: 10px; font-size: 1rem; font-weight: 500; text-align: center; transition: all 0.3s ease;"
+                           onmouseover="this.style.background='linear-gradient(135deg, #d4a574, #b8916a)'; this.style.color='white'; this.style.transform='translateY(-2px)'; this.style.boxShadow='0 8px 25px rgba(212, 165, 116, 0.5)';"
+                           onmouseout="this.style.background='transparent'; this.style.color='#d4a574'; this.style.transform='translateY(0)'; this.style.boxShadow='none';">
+                            Express Interest →
+                        </a>
+                    </div>
+                    <!-- STUDY 2 - END -->
+
+                    <!-- NO ACTIVE STUDIES: shown automatically when every study card is hidden. Do not edit. -->
+                    <div id="noStudiesPlaceholder" style="grid-column: 1 / -1; text-align: center; padding: 4rem 2rem; background: rgba(255, 255, 255, 0.03); border-radius: 16px; border: 2px dashed rgba(212, 165, 116, 0.3);">
                         <h4 style="color: #d4a574; font-size: 1.5rem; font-weight: 300; margin-bottom: 1rem;">
                             No Active Studies at This Time
                         </h4>
@@ -3734,22 +3709,24 @@ footer {
                             We are currently between recruitment cycles. Check back soon or <a href="mailto:dynamic.perception.lab.coimbra@gmail.com" style="color: #d4a574; text-decoration: none;">contact us</a> to be notified when new studies become available.
                         </p>
                     </div>
-                    -->
 
                 </div>
 
                 <!-- Footer Info -->
-                <div style="padding: 2rem 0; border-top: 1px solid rgba(212, 165, 116, 0.2);"> 
+                <div style="padding: 2rem 0; border-top: 1px solid rgba(212, 165, 116, 0.2);">
+                    <!-- shown only when at least one study card is visible -->
+                    <div id="howToParticipate">
                     <h4 style="color: #d4a574; font-size: 1.2rem; font-weight: 400; margin-bottom: 1rem;">
                          How to Participate
                     </h4>
                     <p style="color: #f1f5f9; font-size: 0.95rem; line-height: 1.8; max-width: 800px; margin: 0 auto 1.5rem;">
                         Click "Express Interest" on any study above to send us an email with your details. We'll respond with study information, scheduling options, and consent forms. You can withdraw at any time without penalty.
                     </p>
-                    
+                    </div>
+
                     <div style="margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid rgba(212, 165, 116, 0.2);">
                         <p style="color: #94a3b8; font-size: 0.85rem; font-style: italic;">
-                            Questions? Email us at <a href="mailto:..com" style="color: #d4a574; text-decoration: none;">dynamic.perception.lab.coimbra@gmail.com</a>
+                            Questions? Email us at <a href="mailto:dynamic.perception.lab.coimbra@gmail.com" style="color: #d4a574; text-decoration: none;">dynamic.perception.lab.coimbra@gmail.com</a>
                         </p>
                     </div>
                 </div>
@@ -3824,7 +3801,7 @@ footer {
 <div id="contacts" class="page">
     <!-- Foto Coimbra (alta qualità, senza banner) -->
     <div class="coimbra-hero">
-        <img src="coi.jpg" alt="Coimbra, Portugal">
+        <img src="coimbra-contacts.webp" alt="Coimbra, Portugal">
         <div class="coimbra-overlay">
             <h1>Visit Our Lab in Coimbra, Portugal</h1>
             <p>University of Coimbra • Department of Psychology</p>
@@ -3930,11 +3907,17 @@ footer {
         const selectedPage = document.getElementById(pageId);
         if (selectedPage) {
             selectedPage.classList.add('active');
+            // il menu prende i colori della pagina aperta (vedi CSS body[data-page])
+            document.body.setAttribute('data-page', pageId);
         }
-        
+
         document.querySelectorAll('nav a').forEach(link => {
             link.classList.remove('active');
         });
+        // link interni (es. "Meet the full team →"): evidenzia comunque la voce giusta del menu
+        if (!element) {
+            element = document.querySelector('nav a[onclick*="\'' + pageId + '\'"]');
+        }
         if (element) {
             element.classList.add('active');
         }
@@ -4033,36 +4016,56 @@ footer {
 
         return false;
     }
-    const galleryImages = [
-    { src: "p.jpg", caption: "Experiment" },
-    { src: "pat.jpg", caption: "Lab setup" },
-    { src: "Stimuli_v2.png", caption: "Stimuli" },
-    { src: "pos.jpg", caption: "Research" },
-    { src: "signal-2026-07-28-13-37-30-302_002.jpg", caption: "Data" },
-    { src: "signal-2026-07-28-13-37-30-302_006.jpg", caption: "Research" },
-    { src: "signal-2026-07-28-13-37-30-302_007.jpg", caption: "Research" },
-    { src: "WhatsApp Image 2026-07-28 at 14.37.22 (1).jpeg", caption: "Research" },
-    { src: "WhatsApp Image 2026-07-28 at 14.37.22 (2).jpeg", caption: "Research" },
-    { src: "aud.jpg", caption: "Experiment" },
-    { src: "child.jpg", caption: "Lab setup" },
-    { src: "clas.jpg", caption: "Stimuli" },
-    { src: "jclas.jpg", caption: "Research" },
-    { src: "jcolor.jpg", caption: "Data" },
-    { src: "jmsm.jpeg", caption: "Research" },
-    { src: "jtms.jpg", caption: "Research" },
-    { src: "poster.jpg", caption: "Research" },
-    { src: "posterm.jpeg", caption: "Research" },
-    { src: "saw.jpg", caption: "Research" },
-    { src: "tmsss.jpg", caption: "Research" },
-    { src: "jf.jpg", caption: "Physical prediction" },
-    { src: "female.jpg", caption: "Stability and balance" },
-    { src: "lsb.jpg", caption: "Structural dynamics" }
-];
+    // ===== PARTICIPATE: card degli studi =====
+    // Per ogni card costruisce il link "Express Interest" dal titolo dello studio,
+    // e mostra il messaggio "No Active Studies" se tutte le card sono nascoste (hidden).
+    const LAB_EMAIL = 'dynamic.perception.lab.coimbra@gmail.com';
+
+    function setupStudyCards() {
+        const container = document.getElementById('activeStudiesContainer');
+        if (!container) return;
+        const cards = Array.from(container.querySelectorAll('.study-card'));
+
+        cards.forEach(card => {
+            const link = card.querySelector('a.express-interest');
+            const titleEl = card.querySelector('.study-title');
+            if (!link || !titleEl) return;
+            const title = titleEl.textContent.trim();
+            const email = (link.getAttribute('data-email') || LAB_EMAIL).trim();
+            const body =
+                'Hi,\n\n' +
+                'I am interested in participating in the study "' + title + '".\n\n' +
+                'Name:\nEmail:\nPhone:\nPreferred availability:';
+            link.href = 'mailto:' + email +
+                '?subject=' + encodeURIComponent('Interest in study: ' + title) +
+                '&body=' + encodeURIComponent(body);
+        });
+
+        const anyVisible = cards.some(card => !card.hidden);
+        const placeholder = document.getElementById('noStudiesPlaceholder');
+        if (placeholder) placeholder.hidden = anyVisible;
+        const howTo = document.getElementById('howToParticipate');
+        if (howTo) howTo.hidden = !anyVisible;
+    }
+    setupStudyCards();
+
+    // Elenco delle immagini della lightbox, letto direttamente dalla pagina:
+    // prima le foto della "Lab Gallery", poi quelle di "Dynamic Perception in Action".
+    // Per aggiungere o togliere una foto basta aggiungere o togliere il suo blocco HTML:
+    // la didascalia è il testo "alt" dell'immagine.
+    const galleryImages = Array.from(document.querySelectorAll('#home .gallery-item img'))
+        .concat(Array.from(document.querySelectorAll('#home .image-grid img')))
+        .map(img => ({ el: img, src: img.getAttribute('src'), caption: img.getAttribute('alt') || '' }));
 
 let currentImageIndex = 0;
 
-function openLightbox(index) {
-    currentImageIndex = index - 1;
+function openLightbox(target) {
+    if (typeof target === 'number') {
+        currentImageIndex = target - 1;           // posizione (1 = prima foto)
+    } else {
+        const img = target.tagName === 'IMG' ? target : target.querySelector('img');
+        currentImageIndex = Math.max(0, galleryImages.findIndex(g => g.el === img));
+    }
     updateLightbox();
     document.getElementById('lightbox').classList.add('open');
     document.body.style.overflow = 'hidden';
