@@ -262,26 +262,8 @@ footer {
         color: #d4a574;
         border-left-color: #d4a574;
       
-    }/* 🧲 TMSLAB - Blu Metallico Elegante */
-    #tmslab {
-        background: linear-gradient(135deg, #0f1f2e 0%, #0a141f 100%);
     }
-    
-    #tmslab .section-title {
-        color: #60a5fa;
-        border-left-color: #60a5fa;
-    }
-    
-    #tmslab .research-card {
-        background: rgba(96, 165, 250, 0.08);
-        border-color: rgba(96, 165, 250, 0.25);
-        border-top-color: #60a5fa;
-    }
-    
-    #tmslab .research-card:hover {
-        box-shadow: 0 20px 60px rgba(96, 165, 250, 0.35);
-    }
-     
+
     #contacts {
     background: linear-gradient(135deg, #0f1729 0%, #08101a 100%);
     }
@@ -292,32 +274,6 @@ footer {
     border-left-color: #60a5fa;
     }
     
-   /* ========== TMSLAB PAGE ========== */
-/* Main info cards 3-column → single column */
-#tmslab .research-grid {
-    grid-template-columns: 1fr !important;
-    gap: 2rem;
-}
-
-/* Documentation cards */
-#tmslab .section > div > div[style*="grid-template-columns: repeat(auto-fit"] {
-    grid-template-columns: 1fr !important;
-}
-
-/* Forms grid 2 columns → single column */
-#tmslab .section:nth-of-type(3) > div > div[style*="grid-template-columns"] {
-    grid-template-columns: 1fr !important;
-}
-
-/* Reduce padding */
-#tmslab .section > div {
-    padding: 2rem 1.5rem !important;
-}
-
-/* Logo size */
-#tmslab .logo-center img {
-    max-width: 280px;
-}
   /* Foto Coimbra - Alta Qualità */
 .coimbra-hero {
     position: relative;
@@ -566,18 +522,6 @@ footer {
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
 }
-   /* 🧲 TMSLAB - Menu blu metallico */
-#tmslab.active ~ header {
-    background: linear-gradient(135deg, #0f1f2e 0%, #0a141f 100%);
-    border-bottom-color: #60a5fa;
-}
-
-#tmslab.active ~ header .logo-text {
-    background: linear-gradient(135deg, #60a5fa, #3b82f6);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-}
-    
 /* 📧 CONTACTS - Menu verde */
 #contacts.active ~ header {
     background: linear-gradient(135deg, #0f2e1e 0%, #081a11 100%);
@@ -1637,6 +1581,149 @@ footer {
 .lightbox-prev { left: 1rem; }
 .lightbox-next { right: 1rem; }
 
+/* ===== IMAGE BANNERS (Home e Resources) ===== */
+.image-banner {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+}
+
+.image-banner img {
+    display: block;
+    width: 100%;
+}
+
+/* Home: immagine intera, senza tagli (ha una cornice disegnata) */
+.image-banner--home img {
+    height: auto;
+}
+
+/* Resources: fascia ritagliata sul tavolo da biliardo */
+.image-banner--resources {
+    height: clamp(240px, 45vh, 460px);
+}
+
+.image-banner--resources img {
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 25%;
+}
+
+/* ===== RESEARCH: 4 TEMI A SCACCHIERA ===== */
+.research-themes-intro {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: #e5d5c0 !important;
+    max-width: 900px;
+    margin-bottom: 2.5rem;
+}
+
+.research-themes {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    border: 1px solid rgba(212, 165, 116, 0.35);
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.research-theme {
+    min-height: 240px;
+    padding: 2.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1.5rem;
+    background: rgba(212, 165, 116, 0.04);
+}
+
+/* caselle "piene" della scacchiera */
+.research-theme:nth-child(1),
+.research-theme:nth-child(4) {
+    background: rgba(212, 165, 116, 0.16);
+}
+
+.research-theme-number {
+    color: #d4a574;
+    font-size: 0.85rem;
+    font-weight: 400;
+    letter-spacing: 3px;
+}
+
+.research-theme h3 {
+    color: #f5e6d3;
+    font-size: 1.5rem;
+    font-weight: 300;
+    line-height: 1.4;
+    margin: 0;
+}
+
+@media (max-width: 768px) {
+    .research-themes {
+        grid-template-columns: 1fr;
+    }
+
+    .research-theme {
+        min-height: auto;
+        padding: 2rem 1.5rem;
+    }
+
+    /* su una colonna l'alternanza diventa 1-3 piene, 2-4 vuote */
+    .research-theme:nth-child(3) {
+        background: rgba(212, 165, 116, 0.16);
+    }
+
+    .research-theme:nth-child(4) {
+        background: rgba(212, 165, 116, 0.04);
+    }
+
+    .research-theme h3 {
+        font-size: 1.25rem;
+    }
+}
+
+/* ===== RESOURCES: AFFILIAZIONE TMS ===== */
+.tms-affiliation {
+    margin-top: 1.5rem;
+    padding: 2.5rem;
+    background: rgba(96, 165, 250, 0.06);
+    border: 1px solid rgba(96, 165, 250, 0.25);
+    border-radius: 16px;
+    text-align: center;
+}
+
+.tms-affiliation img {
+    width: 260px;
+    max-width: 70%;
+    height: auto;
+    margin-bottom: 1.5rem;
+}
+
+.tms-affiliation p {
+    color: #f1f5f9;
+    font-size: 1rem;
+    line-height: 1.8;
+    max-width: 650px;
+    margin: 0 auto;
+}
+
+/* ===== CONTACTS: messaggio dopo l'invio ===== */
+.Contacts-status {
+    display: none;
+    clear: both;
+    margin-top: 1.5rem;
+    padding: 1rem 1.2rem;
+    border-radius: 10px;
+    background: rgba(96, 165, 250, 0.12);
+    border: 1px solid rgba(96, 165, 250, 0.4);
+    color: #f1f5f9;
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+
+.Contacts-status a {
+    color: #60a5fa;
+}
+
 /* Accessibility: skip-link, visible only on keyboard focus */
 .skip-link {
     position: absolute;
@@ -1687,7 +1774,6 @@ footer {
         <li><a href="#" onclick="showPage('publications', this); return false;">PUBLICATIONS</a></li>
         <li><a href="#" onclick="showPage('ongoing', this); return false;">PARTICIPATE</a></li>
         <li><a href="#" onclick="showPage('participate', this); return false;">RESOURCES</a></li>
-        <li><a href="#" onclick="showPage('tmslab', this); return false;">TMSLAB</a></li>
         <li><a href="#" onclick="showPage('contacts', this); return false;">contacts</a></li>
     </ul>
 </nav>
@@ -1696,10 +1782,8 @@ footer {
 
 <!-- HOME PAGE -->
 <div id="home" class="page active" tabindex="-1">
-    <section class="video-divider">
-        <video autoplay loop muted playsinline preload="metadata">
-            <source src="hero-video.mp4" type="video/mp4">
-        </video>
+    <section class="image-banner image-banner--home">
+        <img src="logo_home_static.png" alt="Rendered scene with simple 3D objects: a box, a cylinder, a sphere and a cone">
     </section>
     
     <div class="logo-center">
@@ -1927,7 +2011,7 @@ footer {
                         <p class="role">PhD Student</p>
                         <p class="bio">Giuliana Bucci-Mansilla explores visual dynamics in complex environments and their connection to cognitive processes like decision-making. Her research extends to comparative cognition, examining how different primate species solve physics problems to uncover shared and unique mechanisms across species.</p>
                         <p class="email" style="margin-top: 1rem; font-size: 0.9rem; color: #7b68ee;">
-                            <strong>Email:</strong> <a href="mailto:giubucci@gmail.com" style="color: #7b68ee; text-decoration: none;">giubucci@gmail.com/</a>
+                            <strong>Email:</strong> <a href="mailto:giubucci@gmail.com" style="color: #7b68ee; text-decoration: none;">giubucci@gmail.com</a>
                         </p>
                     </div>
                 </div>
@@ -2081,7 +2165,7 @@ footer {
                 <div class="alumni-card">
                     <img src="garrett-goldin.png" alt="Garrett Goldin">
                     <h3>Garrett Goldin</h3>
-                    <p class="alumni-role">Medical's Student</p>
+                    <p class="alumni-role">Medical Student</p>
                     <p class="alumni-period">2022-2024</p>
                 
                 </div>
@@ -2115,87 +2199,30 @@ footer {
     </section>
     
     <div class="container">
-        <!-- CURRENT RESEARCH BY LAB MEMBERS -->
+        <!-- RESEARCH THEMES -->
         <section class="section" style="margin-top: 4rem;">
             <h2 class="section-title">What We're Working On</h2>
-            <p style="font-size: 1.1rem; line-height: 1.8; color: #d4a574; max-width: 900px; margin-bottom: 1rem;">
-                A closer look at each lab member's current research focus, in their own words.
+            <p class="research-themes-intro">
+                Our research is organized around four main themes.
             </p>
 
-            <div>
-
-                <!-- Jason Fischer -->
-                <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 2.5rem; padding: 2.5rem 0; border-bottom: 1px solid rgba(212, 165, 116, 0.2);">
-                    <img src="jason-fischer.png" alt="Dr. Jason Fischer" style="width: 180px; height: 180px; border-radius: 12px; object-fit: cover; object-position: top; flex-shrink: 0;">
-                    <div style="flex: 1; min-width: 250px;">
-                        <h4 style="color: #d4a574; font-size: 1.4rem; font-weight: 400; margin-bottom: 0.3rem;">Dr. Jason Fischer</h4>
-                        <p style="color: #8b6f47; font-size: 0.85rem; text-transform: uppercase; margin-bottom: 1rem;">Principal Investigator</p>
-                        <p style="color: #e5d5c0; font-size: 1rem; line-height: 1.8; font-style: italic;">
-                            [REPLACE: What is Jason currently working on at the lab?]
-                        </p>
-                    </div>
+            <div class="research-themes">
+                <div class="research-theme">
+                    <span class="research-theme-number">01</span>
+                    <h3>The mental and neural mechanisms of intuitive physics</h3>
                 </div>
-
-                <!-- Giuliana Bucci-Mansilla -->
-                <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 2.5rem; padding: 2.5rem 0; border-bottom: 1px solid rgba(212, 165, 116, 0.2);">
-                    <img src="giuliana-bucci.png" alt="Giuliana Bucci-Mansilla" style="width: 180px; height: 180px; border-radius: 12px; object-fit: cover; object-position: top; flex-shrink: 0;">
-                    <div style="flex: 1; min-width: 250px;">
-                        <h4 style="color: #d4a574; font-size: 1.4rem; font-weight: 400; margin-bottom: 0.3rem;">Giuliana Bucci-Mansilla</h4>
-                        <p style="color: #8b6f47; font-size: 0.85rem; text-transform: uppercase; margin-bottom: 1rem;">PhD Student</p>
-                        <p style="color: #e5d5c0; font-size: 1rem; line-height: 1.8; font-style: italic;">
-                            [REPLACE: What is Giuliana currently working on at the lab?]
-                        </p>
-                    </div>
+                <div class="research-theme">
+                    <span class="research-theme-number">02</span>
+                    <h3>Individual differences in perception and prediction</h3>
                 </div>
-
-                <!-- Patricia Fernandes -->
-                <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 2.5rem; padding: 2.5rem 0; border-bottom: 1px solid rgba(212, 165, 116, 0.2);">
-                    <img src="image.jpeg" alt="Patrícia Fernandes" style="width: 180px; height: 180px; border-radius: 12px; object-fit: cover; object-position: top; flex-shrink: 0;">
-                    <div style="flex: 1; min-width: 250px;">
-                        <h4 style="color: #d4a574; font-size: 1.4rem; font-weight: 400; margin-bottom: 0.3rem;">Patrícia Fernandes</h4>
-                        <p style="color: #8b6f47; font-size: 0.85rem; text-transform: uppercase; margin-bottom: 1rem;">PhD Student</p>
-                        <p style="color: #e5d5c0; font-size: 1rem; line-height: 1.8; font-style: italic;">
-                            [REPLACE: What is Patrícia currently working on at the lab?]
-                        </p>
-                    </div>
+                <div class="research-theme">
+                    <span class="research-theme-number">03</span>
+                    <h3>Domain specificity and the interaction between cognitive domains</h3>
                 </div>
-
-                <!-- Pedro Dantas -->
-                <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 2.5rem; padding: 2.5rem 0; border-bottom: 1px solid rgba(212, 165, 116, 0.2);">
-                    <img src="Pedroimg.png" alt="Pedro Dantas" style="width: 180px; height: 180px; border-radius: 12px; object-fit: cover; object-position: top; flex-shrink: 0;">
-                    <div style="flex: 1; min-width: 250px;">
-                        <h4 style="color: #d4a574; font-size: 1.4rem; font-weight: 400; margin-bottom: 0.3rem;">Pedro Dantas</h4>
-                        <p style="color: #8b6f47; font-size: 0.85rem; text-transform: uppercase; margin-bottom: 1rem;">Master Student</p>
-                        <p style="color: #e5d5c0; font-size: 1rem; line-height: 1.8; font-style: italic;">
-                            [REPLACE: What is Pedro currently working on at the lab?]
-                        </p>
-                    </div>
+                <div class="research-theme">
+                    <span class="research-theme-number">04</span>
+                    <h3>Real-world, interactive experiments</h3>
                 </div>
-
-                <!-- Yih-Shiuan Lin -->
-                <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 2.5rem; padding: 2.5rem 0; border-bottom: 1px solid rgba(212, 165, 116, 0.2);">
-                    <img src="Yih-Shiuan_Lin.jpg" alt="Dr. Yih-Shiuan Lin" style="width: 180px; height: 180px; border-radius: 12px; object-fit: cover; object-position: top; flex-shrink: 0;">
-                    <div style="flex: 1; min-width: 250px;">
-                        <h4 style="color: #d4a574; font-size: 1.4rem; font-weight: 400; margin-bottom: 0.3rem;">Dr. Yih-Shiuan Lin 林易萱</h4>
-                        <p style="color: #8b6f47; font-size: 0.85rem; text-transform: uppercase; margin-bottom: 1rem;">Postdoc</p>
-                        <p style="color: #e5d5c0; font-size: 1rem; line-height: 1.8; font-style: italic;">
-                            [REPLACE: What is Yih-Shiuan currently working on at the lab?]
-                        </p>
-                    </div>
-                </div>
-
-                <!-- Marta Parravicini -->
-                <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 2.5rem; padding: 2.5rem 0;">
-                    <img src="marta.png" alt="Marta Parravicini" style="width: 180px; height: 180px; border-radius: 12px; object-fit: cover; object-position: top; flex-shrink: 0;">
-                    <div style="flex: 1; min-width: 250px;">
-                        <h4 style="color: #d4a574; font-size: 1.4rem; font-weight: 400; margin-bottom: 0.3rem;">Marta Parravicini</h4>
-                        <p style="color: #8b6f47; font-size: 0.85rem; text-transform: uppercase; margin-bottom: 1rem;">Research Assistant</p>
-                        <p style="color: #e5d5c0; font-size: 1rem; line-height: 1.8; font-style: italic;">
-                            [REPLACE: What is Marta currently working on at the lab?]
-                        </p>
-                    </div>
-                </div>
-
             </div>
         </section>
          </div>
@@ -2222,6 +2249,7 @@ footer {
                     <label>Filter by Year:</label>
                     <select id="yearFilter" onchange="filterPublications()">
                         <option value="all">All Years</option>
+                        <option value="2026">2026</option>
                         <option value="2025">2025</option>
                         <option value="2024">2024</option>
                         <option value="2023">2023</option>
@@ -2252,7 +2280,34 @@ footer {
 </div>
         <section class="section">
             <div id="publicationsList">
-                
+
+                <!-- 2026 -->
+                <div class="publication-card" data-year="2026">
+                    <div class="pub-header">
+                        <h3>Velocity—not perceived as such: The role of object mass in velocity estimation</h3>
+                        <div class="pub-badges">
+                            <span class="badge badge-year">2026</span>
+                        </div>
+                    </div>
+
+                    <div class="pub-authors">
+                        <strong>Deeb, A.-R.</strong> & <strong>Fischer, J.</strong>
+                    </div>
+
+                    <div class="pub-journal">
+                        Journal of Experimental Psychology: General
+                    </div>
+
+                    <div class="pub-actions">
+                        <a href="https://osf.io/preprints/psyarxiv/e8tmw_v2" class="btn-action" target="_blank" rel="noopener">
+                            Read Preprint (PsyArXiv) →
+                        </a>
+                        <a href="https://scholar.google.com/citations?user=aPwpIY0AAAAJ" class="btn-action" target="_blank">
+                            <img src="scholar.png" alt="Readings" style="width: 24px; height: 24px; margin-right: 8px;"> Google Scholar
+                        </a>
+                    </div>
+                </div>
+
                 <!-- 2025 -->
                 <div class="publication-card" data-year="2025">
                     <div class="pub-header">
@@ -3012,10 +3067,8 @@ footer {
     
 <!-- RESOURCES PAGE (id kept as "participate" for CSS/theme continuity) -->
 <div id="participate" class="page">
-    <section class="video-divider">
-        <video autoplay loop muted playsinline preload="metadata">
-            <source src="partecipatevideo.mp4" type="video/mp4">
-        </video>
+    <section class="image-banner image-banner--resources">
+        <img src="poolstaticpage.png" alt="Pool table at the break, with motion-blurred balls">
     </section>
 
     
@@ -3034,6 +3087,7 @@ footer {
             <div style="padding: 2.5rem; background: rgba(44, 127, 184, 0.08); border: 1px solid rgba(44, 127, 184, 0.3); border-radius: 16px; text-align: center;">
                 <div style="display: inline-block; background: rgba(44, 127, 184, 0.2); color: #7ec8f2; border: 1px solid rgba(44, 127, 184, 0.5); padding: 0.4rem 1rem; border-radius: 8px; font-size: 0.75rem; font-weight: 500; text-transform: uppercase; margin-bottom: 1.2rem;">
                     Lab Members Only
+                </div>
                 <div id="TIP" class="LOGO">
                 <!-- Logo più grande -->
                 <div class="logo-center" style="padding: 70px 10px;">
@@ -3052,8 +3106,16 @@ footer {
                     Access Stimuli Repository →
                 </a>
             </div>
+
+            <!-- TMS LAB AFFILIATION -->
+            <div class="tms-affiliation">
+                <img src="Tms3.png" alt="TMS Lab logo">
+                <p>
+                    Our lab is affiliated with the TMS Lab and its Principal Investigator, who is responsible for Transcranial Magnetic Stimulation (TMS) research in our lab.
+                </p>
+            </div>
         </section>
-        
+
         <!-- JOURNAL CLUB SECTION -->
 <!--<section class="section" style="margin-top: 4rem;">
     <div style="padding: 2rem 0; border-top: 3px solid #3b82f6;">
@@ -3623,7 +3685,7 @@ footer {
                     <div style="background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(212, 165, 116, 0.3); border-radius: 16px; padding: 2.5rem; border-left: 4px solid #fb923c; transition: all 0.3s ease;" onmouseover="this.style.transform='translateY(-5px)'; this.style.boxShadow='0 12px 35px rgba(212, 165, 116, 0.3)';" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='none';">
                         <!-- Status Badge -->
                         <div style="display: inline-block; background: rgba(212, 165, 116, 0.2); color: #d4a574; border: 1px solid rgba(212, 165, 116, 0.5); padding: 0.4rem 1rem; border-radius: 8px; font-size: 0.75rem; font-weight: 500; text-transform: uppercase; margin-bottom: 1.5rem;">
-                            • Actively recruting 
+                            • Actively Recruiting
                         </div>
                         
                         <h4 style="color: #d4a574; font-size: 1.6rem; font-weight: 400; margin-bottom: 1rem;">
@@ -3722,7 +3784,7 @@ footer {
                         How do I get compensated?
                     </h4>
                     <p style="color: #f1f5f9; line-height: 1.8; margin: 0;">
-                        Compensation is provided either with with extra credits if you are a UC student or throught voucher. 
+                        Compensation is provided either with extra credits if you are a UC student or through a voucher.
                     </p>
                 </div>
 
@@ -3731,7 +3793,7 @@ footer {
                         What if I can't complete the full session?
                     </h4>
                     <p style="color: #f1f5f9; line-height: 1.8; margin: 0;">
-                        No problem! Nwe just need you to take the experience seriously! 
+                        No problem! We just need you to take the experience seriously!
                     </p>
                 </div>
             </div>
@@ -3755,286 +3817,6 @@ footer {
                 </a>
             </div>
         </section>
-    </div>
-</div>
-    
-<!-- TMSLAB PAGE - VERDE METALLICO SENZA QUADRANTI -->
-<div id="tmslab" class="page">
-    <!-- Logo più grande -->
-    <div class="logo-center" style="padding: 90px 20px;">
-        <img src="Tms3.png" alt="TMSLab" style="width: 520px; max-width: 90%;">
-    </div>
-    
-    <div class="container">
-        <!-- Hero Section -->
-        <section class="section">
-            <h2 class="section-title">TMS Lab Coordination</h2>
-            <p style="font-size: 1.2rem; line-height: 1.9; color: #d1fae5; margin-bottom: 3rem;">
-                Transcranial Magnetic Stimulation (TMS) is a non-invasive technique used in neuroscience to study and modulate brain activity. It works by placing a magnetic coil over the scalp, which generates brief magnetic pulses that pass painlessly through the skull and induce small electrical currents in the underlying cortical tissue. These currents can temporarily activate or inhibit specific brain regions, allowing researchers to investigate the causal role of those areas in perception, movement, language, or cognition more broadly. Unlike neuroimaging methods that primarily measure brain activity, TMS can directly interfere with or enhance neural processing, making it a powerful tool for understanding brain–behavior relationships. In clinical contexts, TMS is also used therapeutically, for example in the treatment of depression, where repeated stimulation protocols can produce longer-lasting changes in neural excitability and network dynamics.
-                In our research setting, the laboratory acts as the central coordinating unit for all TMS-related activities. This means that our lab is responsible not only for operating the Transcranial Magnetic Stimulation equipment, but also for ensuring that protocols are scientifically sound, ethically approved, and safely implemented. We oversee the planning of stimulation parameters, participant screening procedures, and compliance with international safety guidelines. Additionally, we provide methodological support and training to collaborators who wish to integrate TMS into their experimental designs. By serving as the coordinating hub for TMS, our lab ensures consistency across studies, maintains high technical standards, and promotes rigorous investigation of brain–behavior relationships.
-
-            </p>
-        </section>
-
-    
-        <!-- Documentation Section - SENZA QUADRANTE GRANDE -->
-               <!--  <section class="section" style="margin-top: 2rem;">
-            
-            <div style="text-align: center; margin-bottom: 3rem;">
-                <h3 style="font-size: 2.2rem; font-weight: 300; margin: 0 0 1.5rem 0; color: #4ade80;">
-                    Safety Policies & Documents
-                </h3>
-                <p style="font-size: 1.1rem; line-height: 1.8; color: #d1fae5; max-width: 900px; margin: 0 auto;">
-                    Download essential safety documentation, protocols, and guidelines for TMS equipment use.
-                </p>
-            </div>
-
-            <!-- Document Cards Grid - SFONDO NERO -->
-                    <!-- <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2rem; margin-bottom: 2rem;">
-                
-                <!-- Safety Manual -->
-                       <!--  <div style="border-left: 3px solid #4ade80; padding: 1.5rem 2rem;">
-                    <h4 style="color: #86efac; font-size: 1.3rem; margin-bottom: 1rem; font-weight: 300;">
-                        TMS Safety Manual
-                    </h4>
-                    <p style="color: #cbd5e1; font-size: 0.95rem; line-height: 1.8; margin-bottom: 1.5rem;">
-                        Comprehensive guide covering equipment operation, safety protocols, contraindications, and emergency procedures.
-                    </p>
-                    <div style="display: flex; gap: 1rem;">
-                        <a href="#" style="display: inline-block; padding: 0.8rem 1.5rem; background: transparent; color: #4ade80; text-decoration: none; border: 2px solid #4ade80; border-radius: 10px; font-size: 0.9rem; font-weight: 400; transition: all 0.3s ease; flex: 1; text-align: center;" 
-                           onmouseover="this.style.background='rgba(74, 222, 128, 0.1)'; this.style.transform='translateY(-2px)';"
-                           onmouseout="this.style.background='transparent'; this.style.transform='translateY(0)';">
-                            View Online
-                        </a>
-                        <a href="#" style="display: inline-block; padding: 0.8rem 1.5rem; background: transparent; color: #4ade80; text-decoration: none; border: 2px solid #4ade80; border-radius: 10px; font-size: 0.9rem; font-weight: 400; transition: all 0.3s ease;" 
-                           onmouseover="this.style.background='rgba(74, 222, 128, 0.1)'; this.style.transform='translateY(-2px)';"
-                           onmouseout="this.style.background='transparent'; this.style.transform='translateY(0)';">
-                            Download PDF
-                        </a>
-                    </div>
-                </div>
-
-                <!-- Use Policies -->
-                        <!-- <div style="border-left: 3px solid #4ade80; padding: 1.5rem 2rem;">
-                    <h4 style="color: #86efac; font-size: 1.3rem; margin-bottom: 1rem; font-weight: 300;">
-                        Equipment Use Policy
-                    </h4>
-                    <p style="color: #cbd5e1; font-size: 0.95rem; line-height: 1.8; margin-bottom: 1.5rem;">
-                        Official policies for TMS equipment access, scheduling priorities, training requirements, and user responsibilities.
-                    </p>
-                    <div style="display: flex; gap: 1rem;">
-                        <a href="#" style="display: inline-block; padding: 0.8rem 1.5rem; background: transparent; color: #4ade80; text-decoration: none; border: 2px solid #4ade80; border-radius: 10px; font-size: 0.9rem; font-weight: 400; transition: all 0.3s ease; flex: 1; text-align: center;" 
-                           onmouseover="this.style.background='rgba(74, 222, 128, 0.1)'; this.style.transform='translateY(-2px)';"
-                           onmouseout="this.style.background='transparent'; this.style.transform='translateY(0)';">
-                            View Online
-                        </a>
-                        <a href="#" style="display: inline-block; padding: 0.8rem 1.5rem; background: transparent; color: #4ade80; text-decoration: none; border: 2px solid #4ade80; border-radius: 10px; font-size: 0.9rem; font-weight: 400; transition: all 0.3s ease;" 
-                           onmouseover="this.style.background='rgba(74, 222, 128, 0.1)'; this.style.transform='translateY(-2px)';"
-                           onmouseout="this.style.background='transparent'; this.style.transform='translateY(0)';">
-                            Download PDF
-                        </a>
-                    </div>
-                </div>
-
-                <!-- Quick Reference -->
-                        <!-- <div style="border-left: 3px solid #4ade80; padding: 1.5rem 2rem;">
-                    <h4 style="color: #86efac; font-size: 1.3rem; margin-bottom: 1rem; font-weight: 300;">
-                        Quick Reference Guide
-                    </h4>
-                    <p style="color: #cbd5e1; font-size: 0.95rem; line-height: 1.8; margin-bottom: 1.5rem;">
-                        One-page summary of essential safety checks, contraindications, and emergency contact information.
-                    </p>
-                    <div style="display: flex; gap: 1rem;">
-                        <a href="#" style="display: inline-block; padding: 0.8rem 1.5rem; background: transparent; color: #4ade80; text-decoration: none; border: 2px solid #4ade80; border-radius: 10px; font-size: 0.9rem; font-weight: 400; transition: all 0.3s ease; flex: 1; text-align: center;" 
-                           onmouseover="this.style.background='rgba(74, 222, 128, 0.1)'; this.style.transform='translateY(-2px)';"
-                           onmouseout="this.style.background='transparent'; this.style.transform='translateY(0)';">
-                            View Online
-                        </a>
-                        <a href="#" style="display: inline-block; padding: 0.8rem 1.5rem; background: transparent; color: #4ade80; text-decoration: none; border: 2px solid #4ade80; border-radius: 10px; font-size: 0.9rem; font-weight: 400; transition: all 0.3s ease;" 
-                           onmouseover="this.style.background='rgba(74, 222, 128, 0.1)'; this.style.transform='translateY(-2px)';"
-                           onmouseout="this.style.background='transparent'; this.style.transform='translateY(0)';">
-                            Download PDF
-                        </a>
-                    </div>
-                </div>
-
-            </div>
-        </section>
-
-        <!-- Liability Forms Section - SENZA QUADRANTE GRANDE -->
-        <!-- Liability Forms Section -->
-        <!-- <section class="section" style="margin-top: 4rem;">
-    
-    <div style="text-align: center; margin-bottom: 3rem;">
-        <h3 style="font-size: 2.2rem; font-weight: 300; margin: 0 0 1.5rem 0; color: #4ade80;">
-            Consent & Liability Forms
-        </h3>
-        <p style="font-size: 1.1rem; line-height: 1.8; color: #d1fae5; max-width: 900px; margin: 0 auto;">
-            All TMS equipment users must complete and submit these forms before equipment access is granted.
-        </p>
-    </div>
-
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 2rem; margin-bottom: 2rem;">
-        
-        <!-- User Agreement -->
-                <!-- <div style="border-left: 3px solid #4ade80; padding: 1.5rem 2rem;">
-            <div style="display: inline-block; background: rgba(74, 222, 128, 0.2); color: #86efac; border: 1px solid rgba(74, 222, 128, 0.5); padding: 0.4rem 1rem; border-radius: 8px; font-size: 0.75rem; font-weight: 400; text-transform: uppercase; margin-bottom: 1.5rem;">
-                Required
-            </div>
-            
-            <h4 style="color: #86efac; font-size: 1.6rem; font-weight: 300; margin-bottom: 1rem;">
-                TMS User Agreement
-            </h4>
-            
-            <p style="color: #cbd5e1; font-size: 0.95rem; line-height: 1.8; margin-bottom: 1.5rem;">
-                Acknowledgment of training completion, understanding of safety protocols, and agreement to follow equipment use policies.
-            </p>
-            
-            <div style="padding: 1rem 0; border-bottom: 1px solid rgba(74, 222, 128, 0.15); margin-bottom: 1.5rem;">
-                <p style="margin: 0; color: #cbd5e1; font-size: 0.9rem;"><strong style="color: #86efac;">Format:</strong> Digital & Print</p>
-                <p style="margin: 0.5rem 0 0 0; color: #cbd5e1; font-size: 0.9rem;"><strong style="color: #86efac;">Processing:</strong> 2-3 business days</p>
-            </div>
-            
-            <div style="display: flex; gap: 1rem;">
-                <a href="#" style="flex: 1; display: inline-block; padding: 1rem; background: transparent; border: 2px solid #4ade80; color: #4ade80; text-decoration: none; border-radius: 10px; font-size: 0.95rem; font-weight: 400; text-align: center; transition: all 0.3s ease;"
-                   onmouseover="this.style.background='rgba(74, 222, 128, 0.1)'; this.style.transform='translateY(-2px)';"
-                   onmouseout="this.style.background='transparent'; this.style.transform='translateY(0)';">
-                    Fill Form Online
-                </a>
-                <a href="#" style="display: inline-block; padding: 1rem 1.5rem; background: transparent; border: 2px solid #4ade80; color: #4ade80; text-decoration: none; border-radius: 10px; font-size: 0.95rem; font-weight: 400; transition: all 0.3s ease;"
-                   onmouseover="this.style.background='rgba(74, 222, 128, 0.1)'; this.style.transform='translateY(-2px)';"
-                   onmouseout="this.style.background='transparent'; this.style.transform='translateY(0)';">
-                    Download PDF
-                </a>
-            </div>
-        </div>
-
-        <!-- Screening Form -->
-                <!-- <div style="border-left: 3px solid #4ade80; padding: 1.5rem 2rem;">
-            <div style="display: inline-block; background: rgba(74, 222, 128, 0.2); color: #86efac; border: 1px solid rgba(74, 222, 128, 0.5); padding: 0.4rem 1rem; border-radius: 8px; font-size: 0.75rem; font-weight: 400; text-transform: uppercase; margin-bottom: 1.5rem;">
-                Required - Each Session
-            </div>
-            
-            <h4 style="color: #86efac; font-size: 1.6rem; font-weight: 300; margin-bottom: 1rem;">
-                TMS Safety Screening
-            </h4>
-            
-            <p style="color: #cbd5e1; font-size: 0.95rem; line-height: 1.8; margin-bottom: 1.5rem;">
-                Pre-session medical screening to identify contraindications and ensure participant safety. Must be completed before each TMS session.
-            </p>
-            
-            <div style="padding: 1rem 0; border-bottom: 1px solid rgba(74, 222, 128, 0.15); margin-bottom: 1.5rem;">
-                <p style="margin: 0; color: #cbd5e1; font-size: 0.9rem;"><strong style="color: #86efac;">Important:</strong> Complete 24h before session</p>
-                <p style="margin: 0.5rem 0 0 0; color: #cbd5e1; font-size: 0.9rem;"><strong style="color: #86efac;">Validity:</strong> Single session only</p>
-            </div>
-            
-            <div style="display: flex; gap: 1rem;">
-                <a href="#" style="flex: 1; display: inline-block; padding: 1rem; background: transparent; border: 2px solid #4ade80; color: #4ade80; text-decoration: none; border-radius: 10px; font-size: 0.95rem; font-weight: 400; text-align: center; transition: all 0.3s ease;"
-                   onmouseover="this.style.background='rgba(74, 222, 128, 0.1)'; this.style.transform='translateY(-2px)';"
-                   onmouseout="this.style.background='transparent'; this.style.transform='translateY(0)';">
-                    Fill Form Online
-                </a>
-                <a href="#" style="display: inline-block; padding: 1rem 1.5rem; background: transparent; border: 2px solid #4ade80; color: #4ade80; text-decoration: none; border-radius: 10px; font-size: 0.95rem; font-weight: 400; transition: all 0.3s ease;"
-                   onmouseover="this.style.background='rgba(74, 222, 128, 0.1)'; this.style.transform='translateY(-2px)';"
-                   onmouseout="this.style.background='transparent'; this.style.transform='translateY(0)';">
-                    Download PDF
-                </a>
-            </div>
-        </div>
-
-    </div>
-
-    <!-- Submission Info -->
-            <!-- <div style="padding: 2rem 0; text-align: center; border-top: 1px solid rgba(74, 222, 128, 0.2); margin-top: 2rem;">
-        <h4 style="color: #86efac; font-size: 1.2rem; font-weight: 300; margin-bottom: 1rem;">
-            How to Submit Forms
-        </h4>
-        <p style="color: #cbd5e1; font-size: 0.95rem; line-height: 1.8; max-width: 800px; margin: 0 auto 1.5rem;">
-            <strong style="color: #d1fae5;">Option 1:</strong> Complete online forms and submit digitally<br>
-            <strong style="color: #d1fae5;">Option 2:</strong> Download PDFs, print, sign, and deliver to lab office<br>
-            <strong style="color: #d1fae5;">Option 3:</strong> Email scanned signed forms to <a href="mailto:dynamic.perception.lab.coimbra@gmail.com" style="color: #4ade80; text-decoration: none;">dynamic.perception.lab.coimbra@gmail.com</a>
-        </p>
-        <p style="color: #94a3b8; font-size: 0.85rem; font-style: italic;">
-            Questions about forms? Contact: <a href="mailto:dynamic.perception.lab.coimbra@gmail.com" style="color: #4ade80; text-decoration: none;">dynamic.perception.lab.coimbra@gmail.com</a>
-        </p>
-    </div>
-</section>
-        <!-- Scheduling Calendar Section - SENZA QUADRANTE GRANDE -->
-                <!-- <section class="section" style="margin-top: 4rem;">
-            
-            <div style="text-align: center; margin-bottom: 3rem;">
-                <h3 style="font-size: 2.2rem; font-weight: 300; margin: 0 0 1.5rem 0; color: #4ade80;">
-                    Equipment Scheduling Calendar
-                </h3>
-                <p style="font-size: 1.1rem; line-height: 1.8; color: #d1fae5; max-width: 900px; margin: 0 auto;">
-                    View availability and reserve TMS equipment time slots for your research sessions.
-                </p>
-            </div>
-
-            <!-- Calendar Info Box - SFONDO NERO -->
-                    <!-- <div style="border-top: 1px solid rgba(74, 222, 128, 0.2); padding: 3rem 0; text-align: center;">
-                
-                <h4 style="color: #86efac; font-size: 1.5rem; font-weight: 300; margin-bottom: 1.5rem;">
-                    TMS Equipment Booking System
-                </h4>
-                
-                <p style="color: #cbd5e1; font-size: 1rem; line-height: 1.8; max-width: 700px; margin: 0 auto 2rem;">
-                    Our shared calendar system allows authorized users to view current bookings and reserve equipment time. Access requires completed safety training and approved liability forms.
-                </p>
-
-                <!-- Calendar Access Info - SFONDO NERO -->
-                        <!-- <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; margin: 2rem 0;">
-                    <div style="padding: 1rem 0; border-bottom: 1px solid rgba(74, 222, 128, 0.15);">
-                        <h5 style="color: #86efac; margin: 0.5rem 0; font-size: 1.1rem; font-weight: 300;">Access Required</h5>
-                        <p style="color: #94a3b8; margin: 0; font-size: 0.9rem;">Approved users only</p>
-                    </div>
-                    
-                    <div style="padding: 1rem 0; border-bottom: 1px solid rgba(74, 222, 128, 0.15);">
-                        <h5 style="color: #86efac; margin: 0.5rem 0; font-size: 1.1rem; font-weight: 300;">Operating Hours</h5>
-                        <p style="color: #94a3b8; margin: 0; font-size: 0.9rem;">Mon-Fri: 9:00-18:00</p>
-                    </div>
-                    
-                    <div style="padding: 1rem 0; border-bottom: 1px solid rgba(74, 222, 128, 0.15);">
-                        <h5 style="color: #86efac; margin: 0.5rem 0; font-size: 1.1rem; font-weight: 300;">Booking Notice</h5>
-                        <p style="color: #94a3b8; margin: 0; font-size: 0.9rem;">Minimum 48h advance</p>
-                    </div>
-                </div>
-
-                <!-- CTA Button -->
-                        <!-- <div style="margin-top: 2.5rem;">
-                    <a href="#" 
-                       style="display: inline-block; padding: 1.2rem 3rem; background: transparent; border: 2px solid #4ade80; color: #4ade80; text-decoration: none; border-radius: 12px; font-weight: 400; font-size: 1.1rem; transition: all 0.3s ease;"
-                       onmouseover="this.style.background='rgba(74, 222, 128, 0.1)'; this.style.transform='translateY(-3px)'; this.style.boxShadow='0 8px 25px rgba(74, 222, 128, 0.3)';"
-                       onmouseout="this.style.background='transparent'; this.style.transform='translateY(0)'; this.style.boxShadow='none';">
-                        Access Scheduling Calendar
-                    </a>
-                </div>
-
-                <div style="margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid rgba(74, 222, 128, 0.2);">
-                    <p style="color: #94a3b8; font-size: 0.85rem; font-style: italic;">
-                        Need calendar access? Contact <a href="mailto:dynamic.perception.lab.coimbra@gmail.com" style="color: #4ade80; text-decoration: none;">dynamic.perception.lab.coimbra@gmail.com</a>
-                    </p>
-                </div>
-            </div>
-        </section>
-
-        <!-- Contact CTA -->
-<section class="section" style="margin-top: 3rem;">
-    <div style="padding: 3rem 0; text-align: center; border-top: 1px solid rgba(74, 222, 128, 0.2);">
-        <h3 style="font-size: 2rem; font-weight: 300; margin-bottom: 1rem; color: #4ade80;">
-            Questions About TMS Equipment Access?
-        </h3>
-        <p style="font-size: 1.1rem; margin-bottom: 2rem; color: #d1fae5;">
-            Our TMS Lab Coordinator is here to help with documentation, training, and scheduling.
-        </p>
-        <a href="mailto:dynamic.perception.lab.coimbra@gmail.com" 
-           style="display: inline-block; padding: 1rem 2.5rem; background: transparent; border: 2px solid #4ade80; color: #4ade80; text-decoration: none; border-radius: 12px; font-weight: 400; font-size: 1rem; transition: all 0.3s ease;"
-           onmouseover="this.style.background='rgba(74, 222, 128, 0.1)'; this.style.color='#4ade80'; this.style.transform='translateY(-2px)';"
-           onmouseout="this.style.background='transparent'; this.style.color='#4ade80'; this.style.transform='translateY(0)';">
-            Contact TMS Lab Coordinator
-        </a>
-    </div>
-</section>
     </div>
 </div>
     
@@ -4115,6 +3897,7 @@ footer {
 
                     <button type="submit" class="Contacts-submit">send</button>
                     <div style="clear: both;"></div>
+                    <div id="Contacts-status" class="Contacts-status" role="status" aria-live="polite"></div>
                 </form>
             </div>
         </div>
@@ -4215,23 +3998,41 @@ footer {
         }
     }
 
+    // Il sito è statico (GitHub Pages) e non ha un server che spedisce email:
+    // il modulo apre il programma di posta di chi scrive con il messaggio già compilato.
+    const CONTACTS_EMAIL = 'cogscistudies@gmail.com';
+
     function handleContactsSubmit(event) {
         event.preventDefault();
-        
+
         const formData = new FormData(event.target);
-        const data = {
-            name: formData.get('name'),
-            email: formData.get('email'),
-            phone: formData.get('phone'),
-            message: formData.get('message')
-        };
-        
-        console.log('Q&A Form submitted:', data);
-        alert('Thank you for contacting us! Your message has been received.');
-        event.target.reset();
-        
-        return false;
+        const name = (formData.get('name') || '').trim();
+        const email = (formData.get('email') || '').trim();
+        const phone = (formData.get('phone') || '').trim();
+        const message = (formData.get('message') || '').trim();
+        const wantsNews = formData.get('consent2') ? 'Yes' : 'No';
+
+        const subject = 'Website contact from ' + name;
+        const body =
+            'Name: ' + name + '\n' +
+            'E-mail: ' + email + '\n' +
+            'Phone: ' + (phone || '-') + '\n' +
+            'Wants to receive lab news: ' + wantsNews + '\n\n' +
+            'Message:\n' + message;
+
+        window.location.href = 'mailto:' + CONTACTS_EMAIL +
+            '?subject=' + encodeURIComponent(subject) +
+            '&body=' + encodeURIComponent(body);
+
+        const status = document.getElementById('Contacts-status');
+        if (status) {
+            status.innerHTML = 'Your e-mail app should now open with your message ready: just press <strong>Send</strong>. ' +
+                'If nothing happens, please write to us directly at <a href="mailto:' + CONTACTS_EMAIL + '">' + CONTACTS_EMAIL + '</a>.';
+            status.style.display = 'block';
         }
+
+        return false;
+    }
     const galleryImages = [
     { src: "p.jpg", caption: "Experiment" },
     { src: "pat.jpg", caption: "Lab setup" },
@@ -4253,7 +4054,6 @@ footer {
     { src: "posterm.jpeg", caption: "Research" },
     { src: "saw.jpg", caption: "Research" },
     { src: "tmsss.jpg", caption: "Research" },
-    { src: "TIP_logo.png", caption: "Research" },
     { src: "jf.jpg", caption: "Physical prediction" },
     { src: "female.jpg", caption: "Stability and balance" },
     { src: "lsb.jpg", caption: "Structural dynamics" }
