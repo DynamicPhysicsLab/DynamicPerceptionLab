@@ -1643,6 +1643,11 @@ footer {
     height: auto;
 }
 
+/* Research: illustrazione già ritagliata a fascia, mostrata intera */
+.image-banner--research img {
+    height: auto;
+}
+
 /* Resources: fascia ritagliata sul tavolo da biliardo */
 .image-banner--resources {
     height: clamp(240px, 45vh, 460px);
@@ -2252,10 +2257,8 @@ footer {
 
 <!-- RESEARCH PAGE -->
 <div id="research" class="page">
-    <section class="video-divider">
-        <video autoplay loop muted playsinline preload="metadata" loading="lazy">
-            <source src="search.mp4" type="video/mp4">
-        </video>
+    <section class="image-banner image-banner--research">
+        <img src="researchpage.jpg" alt="Illustration of a person looking through their fingers at a colourful beam of data">
     </section>
     
     <div class="container">
