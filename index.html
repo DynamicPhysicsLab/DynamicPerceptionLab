@@ -1744,115 +1744,11 @@ footer {
 }
 
 /* ===== PUBLICATIONS: numeri, in evidenza, argomenti, timeline ===== */
-.pub-stats {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 2fr);
-    gap: 1rem;
-    margin: 0 0 3.5rem;
-}
-
-.pub-stat {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    gap: 0.35rem;
-    padding: 1.4rem 1.5rem;
-    background: rgba(255, 255, 255, 0.04);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: 16px;
-}
-
-.pub-stat-num {
-    color: #ffffff;
-    font-size: 2.4rem;
-    font-weight: 200;
-    line-height: 1.1;
-    white-space: nowrap;
-}
-
-.pub-stat-label {
-    color: #93c5fd;
-    font-size: 0.78rem;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-}
-
-.pub-stat-journals {
-    color: #e2e8f0;
-    font-size: 1rem;
-    line-height: 1.6;
-}
-
 .pub-subtitle {
     color: #ffffff;
     font-size: 1.5rem;
     font-weight: 300;
     margin: 0 0 1.3rem;
-}
-
-.pub-featured {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: 1.5rem;
-    margin-bottom: 3.5rem;
-}
-
-.pub-featured-card {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    gap: 0.8rem;
-    padding: 1.8rem;
-    border-radius: 18px;
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    border-top: 3px solid var(--topic-color, #ffffff);
-    background: rgba(255, 255, 255, 0.05);
-    background: linear-gradient(160deg, color-mix(in srgb, var(--topic-color, #ffffff) 20%, transparent), rgba(255, 255, 255, 0.02) 70%);
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
-}
-
-.pub-featured-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-}
-
-.pub-featured-label {
-    color: var(--topic-color, #ffffff);
-    font-size: 0.75rem;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-}
-
-.pub-featured-year {
-    color: #ffffff;
-    font-size: 2rem;
-    font-weight: 200;
-    line-height: 1;
-}
-
-.pub-featured-card h4 {
-    color: #ffffff;
-    font-size: 1.15rem;
-    font-weight: 400;
-    line-height: 1.45;
-    margin: 0;
-}
-
-.pub-featured-journal {
-    color: #cbd5e1;
-    font-size: 0.9rem;
-    font-style: italic;
-}
-
-.pub-featured-authors {
-    color: #94a3b8;
-    font-size: 0.85rem;
-}
-
-.pub-featured-card .btn-action {
-    align-self: flex-start;
-    margin-top: auto;
 }
 
 /* meno spazio tra il riquadro dei filtri e la timeline */
@@ -1973,30 +1869,7 @@ footer {
     border: 2px solid #60a5fa;
 }
 
-@media (max-width: 900px) {
-    .pub-stats {
-        grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) minmax(0, 1fr);
-    }
-
-    .pub-stat--journals {
-        grid-column: 1 / -1;
-    }
-}
-
 @media (max-width: 768px) {
-    .pub-stats {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .pub-stat--years {
-        grid-column: 1 / -1;
-        order: -1;
-    }
-
-    .pub-stat-num {
-        font-size: 1.9rem;
-    }
-
     #publicationsList {
         padding-left: 1.8rem;
     }
@@ -2675,21 +2548,6 @@ footer {
         <section class="section">
             <h2 class="section-title">Publications</h2>
             
-            <p style="font-size: 1.05rem; line-height: 1.9; color: #d0d0d0; margin-bottom: 3rem; text-align: justify;">
-                This page collects publications related to research on intuitive physics and physical reasoning. The work presented here investigates how humans perceive and predict physical events, form expectations about object interactions, and use physical knowledge to guide action in everyday environments. Using primarily behavioral and cognitive approaches, these studies examine the interaction between perceptual input, prior experience, and predictive mechanisms in shaping physical understanding. Together, these publications contribute to a broader account of how intuitive knowledge of the physical world is structured, learned, and applied across different tasks and contexts.
-            </p>
-            <!-- NUMERI IN SINTESI: calcolati automaticamente dagli articoli qui sotto -->
-            <div class="pub-stats">
-                <div class="pub-stat pub-stat--papers"><span class="pub-stat-num" id="statPapers">29</span><span class="pub-stat-label">Publications</span></div>
-                <div class="pub-stat pub-stat--years"><span class="pub-stat-num" id="statYears">2009–2026</span><span class="pub-stat-label">Years of research</span></div>
-                <div class="pub-stat pub-stat--topics"><span class="pub-stat-num" id="statTopics">6</span><span class="pub-stat-label">Research topics</span></div>
-                <div class="pub-stat pub-stat--journals"><span class="pub-stat-label">Published in</span><span class="pub-stat-journals">Nature Neuroscience · PNAS · Neuron · Current Biology · Nature Communications</span></div>
-            </div>
-
-            <!-- LAVORI IN EVIDENZA: costruiti dagli articoli che hanno data-featured -->
-            <h3 class="pub-subtitle">Featured work</h3>
-            <div class="pub-featured" id="pubFeatured"></div>
-
             <h3 class="pub-subtitle">All publications</h3>
             <div class="publication-filters">
                 <div class="filter-group">
@@ -2721,12 +2579,11 @@ footer {
                  data-topic = uno o più argomenti, separati da uno spazio:
                      intuitive (Intuitive physics), serial (Serial dependence), crowding (Crowding & position),
                      attention (Attention), faces (Faces & crowds), other (Other topics)
-                 data-featured = l'articolo compare anche tra i "Featured work" in alto.
-                 Numeri, colori, filtri e anni della timeline si aggiornano da soli. -->
+                 Colori, filtri e anni della timeline si aggiornano da soli. -->
             <div id="publicationsList">
 
                 <!-- 2026 -->
-                <div class="publication-card" data-year="2026" data-topic="intuitive" data-featured>
+                <div class="publication-card" data-year="2026" data-topic="intuitive">
                     <div class="pub-header">
                         <h3>Velocity—not perceived as such: The role of object mass in velocity estimation</h3>
                         <div class="pub-badges">
@@ -3071,7 +2928,7 @@ footer {
                 </div>
 
                 <!-- 2016 - Article 1 -->
-                <div class="publication-card" data-year="2016" data-topic="intuitive" data-featured>
+                <div class="publication-card" data-year="2016" data-topic="intuitive">
                     <div class="pub-header">
                         <h3>Functional neuroanatomy of intuitive physical inference</h3>
                         <div class="pub-badges">
@@ -3152,7 +3009,7 @@ footer {
                 </div>
 
                 <!-- 2014 - Article 2 -->
-                <div class="publication-card" data-year="2014" data-topic="serial" data-featured>
+                <div class="publication-card" data-year="2014" data-topic="serial">
                     <div class="pub-header">
                         <h3>Serial dependence in visual perception</h3>
                         <div class="pub-badges">
@@ -4060,43 +3917,6 @@ footer {
             Object.keys(PUB_TOPICS).forEach(k => { if (counts[k]) addChip(k, PUB_TOPICS[k].label, PUB_TOPICS[k].color, counts[k]); });
         }
 
-        // numeri in sintesi
-        const years = cards.map(c => parseInt(c.getAttribute('data-year'), 10)).filter(n => !isNaN(n));
-        const setText = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
-        setText('statPapers', cards.length);
-        if (years.length) setText('statYears', Math.min(...years) + '–' + Math.max(...years));
-        setText('statTopics', Object.keys(counts).length);
-
-        // lavori in evidenza: copie in grande degli articoli con data-featured
-        const featured = document.getElementById('pubFeatured');
-        if (featured) {
-            cards.filter(c => c.hasAttribute('data-featured')).forEach(c => {
-                const box = document.createElement('article');
-                box.className = 'pub-featured-card';
-                box.style.setProperty('--topic-color', PUB_TOPICS[pubTopics(c)[0]].color);
-                const top = document.createElement('div');
-                top.className = 'pub-featured-top';
-                const lab = document.createElement('span');
-                lab.className = 'pub-featured-label';
-                lab.textContent = '★ ' + PUB_TOPICS[pubTopics(c)[0]].label;
-                const yr = document.createElement('span');
-                yr.className = 'pub-featured-year';
-                yr.textContent = c.getAttribute('data-year');
-                top.append(lab, yr);
-                const h = document.createElement('h4');
-                h.textContent = c.querySelector('h3') ? c.querySelector('h3').textContent.trim() : '';
-                const j = document.createElement('div');
-                j.className = 'pub-featured-journal';
-                j.textContent = c.querySelector('.pub-journal') ? c.querySelector('.pub-journal').textContent.trim() : '';
-                const au = document.createElement('div');
-                au.className = 'pub-featured-authors';
-                au.textContent = c.querySelector('.pub-authors') ? c.querySelector('.pub-authors').textContent.trim().replace(/\s+/g, ' ') : '';
-                box.append(top, h, j, au);
-                const link = c.querySelector('.pub-actions a');
-                if (link) box.appendChild(link.cloneNode(true));
-                featured.appendChild(box);
-            });
-        }
     }
 
     function filterPublications() {
