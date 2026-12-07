@@ -1710,16 +1710,26 @@ footer {
     height: auto;
 }
 
-/* Participate: illustrazione alta quanto la sua proporzione naturale,
-   ma al massimo il 70% dello schermo (oltre, taglia un po' sopra e sotto) */
+/* Participate: illustrazione intera e centrata; dove non c'è disegno si vede lo sfondo della pagina */
 .image-banner--participate {
-    height: min(56.25vw, 70vh);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 2.5rem 1.5rem 0;
 }
 
 .image-banner--participate img {
-    height: 100%;
-    object-fit: cover;
-    object-position: center 20%;
+    width: auto;
+    max-width: 100%;
+    height: clamp(260px, 55vh, 520px);
+    object-fit: contain;
+}
+
+@media (max-width: 768px) {
+    .image-banner--participate img {
+        width: min(85vw, 420px);
+        height: auto;
+    }
 }
 
 /* Resources: fascia ritagliata sul tavolo da biliardo */
@@ -3260,7 +3270,7 @@ footer {
 <!-- PARTICIPATE PAGE (id kept as "ongoing" for CSS/theme continuity) -->
 <div id="ongoing" class="page">
     <section class="image-banner image-banner--participate">
-        <img loading="lazy" decoding="async" src="partecipatee.jpg" alt="Illustration of colourful head silhouettes, each with a different pattern inside the brain">
+        <img loading="lazy" decoding="async" src="partecipatee.webp" alt="Illustration of a brain made of paper with a person fitting the missing puzzle pieces">
     </section>
     
     <div class="container">
@@ -3274,24 +3284,24 @@ footer {
             <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 3rem; margin-top: 2rem;">
 
                 <div style="border-left: 3px solid #ef5163; padding-left: 1.5rem;">
-                    <div style="width: 60px; height: 60px; margin-bottom: 1rem;">
-                        <img loading="lazy" decoding="async" src="assets/partecipateimg.webp" alt="Why Participate" style="width: 100%; height: 100%; object-fit: contain;">
+                    <div style="width: 150px; height: 150px; margin-bottom: 1.2rem;">
+                        <img loading="lazy" decoding="async" src="partecipatesimbolo1.webp" alt="Why Participate: hands passing puzzle pieces along a rising arrow" style="width: 100%; height: 100%; object-fit: contain;">
                     </div>
                     <h3 style="color: #ef5163; font-size: 1.3rem; font-weight: 300; margin-bottom: 0.8rem;">Why Participate?</h3>
                     <p style="color: #f1f5f9; line-height: 1.8;">Contribute to cutting-edge cognitive science research and gain exclusive insight into how your brain makes sense of physics.</p>
                 </div>
 
                 <div style="border-left: 3px solid #ef5163; padding-left: 1.5rem;">
-                    <div style="width: 60px; height: 60px; margin-bottom: 1rem;">
-                        <img loading="lazy" decoding="async" src="assets/whattoexpect.webp" alt="What to Expect" style="width: 100%; height: 100%; object-fit: contain;">
+                    <div style="width: 150px; height: 150px; margin-bottom: 1.2rem;">
+                        <img loading="lazy" decoding="async" src="partecipatesimbolo2.webp" alt="What to Expect: four hands fitting puzzle pieces together" style="width: 100%; height: 100%; object-fit: contain;">
                     </div>
                     <h3 style="color: #ef5163; font-size: 1.3rem; font-weight: 300; margin-bottom: 0.8rem;">What to Expect</h3>
                     <p style="color: #f1f5f9; line-height: 1.8;">View dynamic scenes, make intuitive judgments, engage with innovative experiments.</p>
                 </div>
 
                 <div style="border-left: 3px solid #ef5163; padding-left: 1.5rem;">
-                    <div style="width: 60px; height: 60px; margin-bottom: 1rem;">
-                        <img loading="lazy" decoding="async" src="assets/partecipateimg2.webp" alt="Compensation" style="width: 100%; height: 100%; object-fit: contain;">
+                    <div style="width: 150px; height: 150px; margin-bottom: 1.2rem;">
+                        <img loading="lazy" decoding="async" src="partecipatesimbolo3.webp" alt="Compensation: a light bulb surrounded by hands writing" style="width: 100%; height: 100%; object-fit: contain;">
                     </div>
                     <h3 style="color: #ef5163; font-size: 1.3rem; font-weight: 300; margin-bottom: 0.8rem;">Compensation</h3>
                     <p style="color: #f1f5f9; line-height: 1.8;">Receive course credit or monetary compensation, and contribute to science.</p>
