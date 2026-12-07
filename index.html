@@ -259,11 +259,11 @@ footer {
     }
     }/* ✨ ONGOING - ELEGANTE E RAFFINATO (ORO BRONZO COME RESEARCH) */
     #ongoing {
-        background: linear-gradient(135deg, #1a1612 0%, #0d0b09 100%);
+        background: linear-gradient(135deg, #2b1218 0%, #16090d 100%);
     }
     #ongoing .section-title {
-        color: #d4a574;
-        border-left-color: #d4a574;
+        color: #ef5163;
+        border-left-color: #ef5163;
       
     }
 
@@ -482,10 +482,10 @@ footer {
         --page-accent: #60a5fa;
         --page-accent-text: #071520;
     }
-    body[data-page="ongoing"] {  /* pagina PARTICIPATE */
-        --page-bg: linear-gradient(135deg, #1a1612 0%, #0d0b09 100%);
-        --page-accent: #d4a574;
-        --page-accent-text: #0d0b09;
+    body[data-page="ongoing"] {  /* pagina PARTICIPATE: rosa dell'illustrazione */
+        --page-bg: linear-gradient(135deg, #2b1218 0%, #16090d 100%);
+        --page-accent: #ef5163;
+        --page-accent-text: #16090d;
     }
     body[data-page="participate"] {  /* pagina RESOURCES */
         --page-bg: linear-gradient(135deg, #0f2537 0%, #071824 100%);
@@ -1708,6 +1708,18 @@ footer {
 /* Research: illustrazione già ritagliata a fascia, mostrata intera */
 .image-banner--research img {
     height: auto;
+}
+
+/* Participate: illustrazione alta quanto la sua proporzione naturale,
+   ma al massimo il 70% dello schermo (oltre, taglia un po' sopra e sotto) */
+.image-banner--participate {
+    height: min(56.25vw, 70vh);
+}
+
+.image-banner--participate img {
+    height: 100%;
+    object-fit: cover;
+    object-position: center 20%;
 }
 
 /* Resources: fascia ritagliata sul tavolo da biliardo */
@@ -3247,10 +3259,8 @@ footer {
 
 <!-- PARTICIPATE PAGE (id kept as "ongoing" for CSS/theme continuity) -->
 <div id="ongoing" class="page">
-    <section class="video-divider">
-        <video autoplay loop muted playsinline preload="none" data-poster="assets/neuroni-poster.webp">
-            <source data-src="assets/neuroni.mp4" type="video/mp4">
-        </video>
+    <section class="image-banner image-banner--participate">
+        <img loading="lazy" decoding="async" src="assets/partecipate-banner.webp" alt="Illustration of colourful head silhouettes, each with a different pattern inside the brain">
     </section>
     
     <div class="container">
@@ -3263,27 +3273,27 @@ footer {
 
             <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 3rem; margin-top: 2rem;">
 
-                <div style="border-left: 3px solid #d4a574; padding-left: 1.5rem;">
+                <div style="border-left: 3px solid #ef5163; padding-left: 1.5rem;">
                     <div style="width: 60px; height: 60px; margin-bottom: 1rem;">
                         <img loading="lazy" decoding="async" src="assets/partecipateimg.webp" alt="Why Participate" style="width: 100%; height: 100%; object-fit: contain;">
                     </div>
-                    <h3 style="color: #d4a574; font-size: 1.3rem; font-weight: 300; margin-bottom: 0.8rem;">Why Participate?</h3>
+                    <h3 style="color: #ef5163; font-size: 1.3rem; font-weight: 300; margin-bottom: 0.8rem;">Why Participate?</h3>
                     <p style="color: #f1f5f9; line-height: 1.8;">Contribute to cutting-edge cognitive science research and gain exclusive insight into how your brain makes sense of physics.</p>
                 </div>
 
-                <div style="border-left: 3px solid #d4a574; padding-left: 1.5rem;">
+                <div style="border-left: 3px solid #ef5163; padding-left: 1.5rem;">
                     <div style="width: 60px; height: 60px; margin-bottom: 1rem;">
                         <img loading="lazy" decoding="async" src="assets/whattoexpect.webp" alt="What to Expect" style="width: 100%; height: 100%; object-fit: contain;">
                     </div>
-                    <h3 style="color: #d4a574; font-size: 1.3rem; font-weight: 300; margin-bottom: 0.8rem;">What to Expect</h3>
+                    <h3 style="color: #ef5163; font-size: 1.3rem; font-weight: 300; margin-bottom: 0.8rem;">What to Expect</h3>
                     <p style="color: #f1f5f9; line-height: 1.8;">View dynamic scenes, make intuitive judgments, engage with innovative experiments.</p>
                 </div>
 
-                <div style="border-left: 3px solid #d4a574; padding-left: 1.5rem;">
+                <div style="border-left: 3px solid #ef5163; padding-left: 1.5rem;">
                     <div style="width: 60px; height: 60px; margin-bottom: 1rem;">
                         <img loading="lazy" decoding="async" src="assets/partecipateimg2.webp" alt="Compensation" style="width: 100%; height: 100%; object-fit: contain;">
                     </div>
-                    <h3 style="color: #d4a574; font-size: 1.3rem; font-weight: 300; margin-bottom: 0.8rem;">Compensation</h3>
+                    <h3 style="color: #ef5163; font-size: 1.3rem; font-weight: 300; margin-bottom: 0.8rem;">Compensation</h3>
                     <p style="color: #f1f5f9; line-height: 1.8;">Receive course credit or monetary compensation, and contribute to science.</p>
                 </div>
 
@@ -3296,7 +3306,7 @@ footer {
                 
                 <!-- Header -->
                 <div style="text-align: center; margin-bottom: 3rem;">
-                    <h3 style="font-size: 2.2rem; font-weight: 300; margin: 0 0 1.5rem 0; color: #d4a574;">
+                    <h3 style="font-size: 2.2rem; font-weight: 300; margin: 0 0 1.5rem 0; color: #ef5163;">
                         Active Research Studies
                     </h3>
                     <p style="font-size: 1.1rem; line-height: 1.8; color: #f1f5f9; max-width: 800px; margin: 0 auto;">
@@ -3319,35 +3329,35 @@ footer {
                 <div id="activeStudiesContainer" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 2rem; margin-bottom: 2rem;">
 
                     <!-- STUDY 1 - START -->
-                    <div class="study-card" hidden style="background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(212, 165, 116, 0.3); border-radius: 16px; padding: 2.5rem; border-left: 4px solid #d4a574; transition: all 0.3s ease;" onmouseover="this.style.transform='translateY(-5px)'; this.style.boxShadow='0 12px 35px rgba(212, 165, 116, 0.3)';" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='none';">
+                    <div class="study-card" hidden style="background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(239, 81, 99, 0.3); border-radius: 16px; padding: 2.5rem; border-left: 4px solid #ef5163; transition: all 0.3s ease;" onmouseover="this.style.transform='translateY(-5px)'; this.style.boxShadow='0 12px 35px rgba(239, 81, 99, 0.3)';" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='none';">
                         <!-- Status Badge -->
-                        <div style="display: inline-block; background: rgba(212, 165, 116, 0.2); color: #d4a574; border: 1px solid rgba(212, 165, 116, 0.5); padding: 0.4rem 1rem; border-radius: 8px; font-size: 0.75rem; font-weight: 500; text-transform: uppercase; margin-bottom: 1.5rem;">
+                        <div style="display: inline-block; background: rgba(239, 81, 99, 0.2); color: #ef5163; border: 1px solid rgba(239, 81, 99, 0.5); padding: 0.4rem 1rem; border-radius: 8px; font-size: 0.75rem; font-weight: 500; text-transform: uppercase; margin-bottom: 1.5rem;">
                             • Actively Recruiting
                         </div>
 
                         <!-- Study title -->
-                        <h4 class="study-title" style="color: #d4a574; font-size: 1.6rem; font-weight: 400; margin-bottom: 1rem;">
+                        <h4 class="study-title" style="color: #ef5163; font-size: 1.6rem; font-weight: 400; margin-bottom: 1rem;">
                             [Study title]
                         </h4>
 
                         <div style="color: #f1f5f9; font-size: 0.95rem; line-height: 1.8; margin-bottom: 1.5rem;">
                             <p style="margin-bottom: 1.2rem;">
-                                <strong style="color: #c9a57b;">Study Focus:</strong> [One or two sentences on what the study is about]
+                                <strong style="color: #f5949f;">Study Focus:</strong> [One or two sentences on what the study is about]
                             </p>
 
                             <!-- Details Box -->
-                            <div style="padding: 1rem 0; border-bottom: 1px solid rgba(212, 165, 116, 0.2);">
+                            <div style="padding: 1rem 0; border-bottom: 1px solid rgba(239, 81, 99, 0.2);">
                                 <div style="display: grid; gap: 0.8rem;">
-                                    <p style="margin: 0;"><strong style="color: #c9a57b;">Duration:</strong> [e.g. 45 minutes]</p>
-                                    <p style="margin: 0;"><strong style="color: #c9a57b;">Location:</strong> [e.g. building and room, or Online]</p>
-                                    <p style="margin: 0;"><strong style="color: #c9a57b;">Compensation:</strong> [e.g. course credit (UC students) or a voucher]</p>
-                                    <p style="margin: 0;"><strong style="color: #c9a57b;">Requirements:</strong> [e.g. age 18 to 40, normal or corrected-to-normal vision]</p>
+                                    <p style="margin: 0;"><strong style="color: #f5949f;">Duration:</strong> [e.g. 45 minutes]</p>
+                                    <p style="margin: 0;"><strong style="color: #f5949f;">Location:</strong> [e.g. building and room, or Online]</p>
+                                    <p style="margin: 0;"><strong style="color: #f5949f;">Compensation:</strong> [e.g. course credit (UC students) or a voucher]</p>
+                                    <p style="margin: 0;"><strong style="color: #f5949f;">Requirements:</strong> [e.g. age 18 to 40, normal or corrected-to-normal vision]</p>
                                 </div>
                             </div>
 
                             <!-- Progress -->
-                            <div style="padding: 0.5rem 0 0.5rem 1rem; border-left: 2px solid #d4a574;">
-                                <p style="margin: 0; font-size: 0.9rem; font-style: italic; color: #c9a57b;">
+                            <div style="padding: 0.5rem 0 0.5rem 1rem; border-left: 2px solid #ef5163;">
+                                <p style="margin: 0; font-size: 0.9rem; font-style: italic; color: #f5949f;">
                                     <strong>Progress:</strong> [number] participants enrolled
                                 </p>
                             </div>
@@ -3356,44 +3366,44 @@ footer {
                         <!-- Express Interest button: the e-mail is built automatically from the study title.
                              Change data-email if replies should go to you instead of the lab address. -->
                         <a class="express-interest" data-email="dynamic.perception.lab.coimbra@gmail.com" href="mailto:dynamic.perception.lab.coimbra@gmail.com"
-                           style="display: inline-block; width: 100%; padding: 1rem; background: transparent; border: 2px solid #d4a574; color: #d4a574; text-decoration: none; border-radius: 10px; font-size: 1rem; font-weight: 500; text-align: center; transition: all 0.3s ease;"
-                           onmouseover="this.style.background='linear-gradient(135deg, #d4a574, #b8916a)'; this.style.color='white'; this.style.transform='translateY(-2px)'; this.style.boxShadow='0 8px 25px rgba(212, 165, 116, 0.5)';"
-                           onmouseout="this.style.background='transparent'; this.style.color='#d4a574'; this.style.transform='translateY(0)'; this.style.boxShadow='none';">
+                           style="display: inline-block; width: 100%; padding: 1rem; background: transparent; border: 2px solid #ef5163; color: #ef5163; text-decoration: none; border-radius: 10px; font-size: 1rem; font-weight: 500; text-align: center; transition: all 0.3s ease;"
+                           onmouseover="this.style.background='linear-gradient(135deg, #ef5163, #d63d50)'; this.style.color='white'; this.style.transform='translateY(-2px)'; this.style.boxShadow='0 8px 25px rgba(239, 81, 99, 0.5)';"
+                           onmouseout="this.style.background='transparent'; this.style.color='#ef5163'; this.style.transform='translateY(0)'; this.style.boxShadow='none';">
                             Express Interest →
                         </a>
                     </div>
                     <!-- STUDY 1 - END -->
 
                     <!-- STUDY 2 - START -->
-                    <div class="study-card" hidden style="background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(212, 165, 116, 0.3); border-radius: 16px; padding: 2.5rem; border-left: 4px solid #fb923c; transition: all 0.3s ease;" onmouseover="this.style.transform='translateY(-5px)'; this.style.boxShadow='0 12px 35px rgba(212, 165, 116, 0.3)';" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='none';">
+                    <div class="study-card" hidden style="background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(239, 81, 99, 0.3); border-radius: 16px; padding: 2.5rem; border-left: 4px solid #f5949f; transition: all 0.3s ease;" onmouseover="this.style.transform='translateY(-5px)'; this.style.boxShadow='0 12px 35px rgba(239, 81, 99, 0.3)';" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='none';">
                         <!-- Status Badge -->
-                        <div style="display: inline-block; background: rgba(212, 165, 116, 0.2); color: #d4a574; border: 1px solid rgba(212, 165, 116, 0.5); padding: 0.4rem 1rem; border-radius: 8px; font-size: 0.75rem; font-weight: 500; text-transform: uppercase; margin-bottom: 1.5rem;">
+                        <div style="display: inline-block; background: rgba(239, 81, 99, 0.2); color: #ef5163; border: 1px solid rgba(239, 81, 99, 0.5); padding: 0.4rem 1rem; border-radius: 8px; font-size: 0.75rem; font-weight: 500; text-transform: uppercase; margin-bottom: 1.5rem;">
                             • Actively Recruiting
                         </div>
 
                         <!-- Study title -->
-                        <h4 class="study-title" style="color: #d4a574; font-size: 1.6rem; font-weight: 400; margin-bottom: 1rem;">
+                        <h4 class="study-title" style="color: #ef5163; font-size: 1.6rem; font-weight: 400; margin-bottom: 1rem;">
                             [Study title]
                         </h4>
 
                         <div style="color: #f1f5f9; font-size: 0.95rem; line-height: 1.8; margin-bottom: 1.5rem;">
                             <p style="margin-bottom: 1.2rem;">
-                                <strong style="color: #c9a57b;">Study Focus:</strong> [One or two sentences on what the study is about]
+                                <strong style="color: #f5949f;">Study Focus:</strong> [One or two sentences on what the study is about]
                             </p>
 
                             <!-- Details Box -->
-                            <div style="padding: 1rem 0; border-bottom: 1px solid rgba(212, 165, 116, 0.2);">
+                            <div style="padding: 1rem 0; border-bottom: 1px solid rgba(239, 81, 99, 0.2);">
                                 <div style="display: grid; gap: 0.8rem;">
-                                    <p style="margin: 0;"><strong style="color: #c9a57b;">Duration:</strong> [e.g. 45 minutes]</p>
-                                    <p style="margin: 0;"><strong style="color: #c9a57b;">Location:</strong> [e.g. building and room, or Online]</p>
-                                    <p style="margin: 0;"><strong style="color: #c9a57b;">Compensation:</strong> [e.g. course credit (UC students) or a voucher]</p>
-                                    <p style="margin: 0;"><strong style="color: #c9a57b;">Requirements:</strong> [e.g. age 18 to 40, normal or corrected-to-normal vision]</p>
+                                    <p style="margin: 0;"><strong style="color: #f5949f;">Duration:</strong> [e.g. 45 minutes]</p>
+                                    <p style="margin: 0;"><strong style="color: #f5949f;">Location:</strong> [e.g. building and room, or Online]</p>
+                                    <p style="margin: 0;"><strong style="color: #f5949f;">Compensation:</strong> [e.g. course credit (UC students) or a voucher]</p>
+                                    <p style="margin: 0;"><strong style="color: #f5949f;">Requirements:</strong> [e.g. age 18 to 40, normal or corrected-to-normal vision]</p>
                                 </div>
                             </div>
 
                             <!-- Progress -->
-                            <div style="padding: 0.5rem 0 0.5rem 1rem; border-left: 2px solid #d4a574;">
-                                <p style="margin: 0; font-size: 0.9rem; font-style: italic; color: #c9a57b;">
+                            <div style="padding: 0.5rem 0 0.5rem 1rem; border-left: 2px solid #ef5163;">
+                                <p style="margin: 0; font-size: 0.9rem; font-style: italic; color: #f5949f;">
                                     <strong>Progress:</strong> [number] participants enrolled
                                 </p>
                             </div>
@@ -3402,31 +3412,31 @@ footer {
                         <!-- Express Interest button: the e-mail is built automatically from the study title.
                              Change data-email if replies should go to you instead of the lab address. -->
                         <a class="express-interest" data-email="dynamic.perception.lab.coimbra@gmail.com" href="mailto:dynamic.perception.lab.coimbra@gmail.com"
-                           style="display: inline-block; width: 100%; padding: 1rem; background: transparent; border: 2px solid #d4a574; color: #d4a574; text-decoration: none; border-radius: 10px; font-size: 1rem; font-weight: 500; text-align: center; transition: all 0.3s ease;"
-                           onmouseover="this.style.background='linear-gradient(135deg, #d4a574, #b8916a)'; this.style.color='white'; this.style.transform='translateY(-2px)'; this.style.boxShadow='0 8px 25px rgba(212, 165, 116, 0.5)';"
-                           onmouseout="this.style.background='transparent'; this.style.color='#d4a574'; this.style.transform='translateY(0)'; this.style.boxShadow='none';">
+                           style="display: inline-block; width: 100%; padding: 1rem; background: transparent; border: 2px solid #ef5163; color: #ef5163; text-decoration: none; border-radius: 10px; font-size: 1rem; font-weight: 500; text-align: center; transition: all 0.3s ease;"
+                           onmouseover="this.style.background='linear-gradient(135deg, #ef5163, #d63d50)'; this.style.color='white'; this.style.transform='translateY(-2px)'; this.style.boxShadow='0 8px 25px rgba(239, 81, 99, 0.5)';"
+                           onmouseout="this.style.background='transparent'; this.style.color='#ef5163'; this.style.transform='translateY(0)'; this.style.boxShadow='none';">
                             Express Interest →
                         </a>
                     </div>
                     <!-- STUDY 2 - END -->
 
                     <!-- STUDIES FULL MESSAGE: shown automatically when every study card is hidden. -->
-                    <div id="noStudiesPlaceholder" style="grid-column: 1 / -1; text-align: center; padding: 4rem 2rem; background: rgba(255, 255, 255, 0.03); border-radius: 16px; border: 2px dashed rgba(212, 165, 116, 0.3);">
-                        <h4 style="color: #d4a574; font-size: 1.5rem; font-weight: 300; margin-bottom: 1rem;">
+                    <div id="noStudiesPlaceholder" style="grid-column: 1 / -1; text-align: center; padding: 4rem 2rem; background: rgba(255, 255, 255, 0.03); border-radius: 16px; border: 2px dashed rgba(239, 81, 99, 0.3);">
+                        <h4 style="color: #ef5163; font-size: 1.5rem; font-weight: 300; margin-bottom: 1rem;">
                             We're Currently Full
                         </h4>
                         <p style="color: #94a3b8; font-size: 1rem; max-width: 600px; margin: 0 auto;">
-                            Thank you for your interest! For now we have all the participants we need. Check back soon, or <a href="mailto:dynamic.perception.lab.coimbra@gmail.com" style="color: #d4a574; text-decoration: none;">contact us</a> to be notified when new spots open up.
+                            Thank you for your interest! For now we have all the participants we need. Check back soon, or <a href="mailto:dynamic.perception.lab.coimbra@gmail.com" style="color: #ef5163; text-decoration: none;">contact us</a> to be notified when new spots open up.
                         </p>
                     </div>
 
                 </div>
 
                 <!-- Footer Info -->
-                <div style="padding: 2rem 0; border-top: 1px solid rgba(212, 165, 116, 0.2);">
+                <div style="padding: 2rem 0; border-top: 1px solid rgba(239, 81, 99, 0.2);">
                     <!-- shown only when at least one study card is visible -->
                     <div id="howToParticipate">
-                    <h4 style="color: #d4a574; font-size: 1.2rem; font-weight: 400; margin-bottom: 1rem;">
+                    <h4 style="color: #ef5163; font-size: 1.2rem; font-weight: 400; margin-bottom: 1rem;">
                          How to Participate
                     </h4>
                     <p style="color: #f1f5f9; font-size: 0.95rem; line-height: 1.8; max-width: 800px; margin: 0 auto 1.5rem;">
@@ -3434,9 +3444,9 @@ footer {
                     </p>
                     </div>
 
-                    <div style="margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid rgba(212, 165, 116, 0.2);">
+                    <div style="margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid rgba(239, 81, 99, 0.2);">
                         <p style="color: #94a3b8; font-size: 0.85rem; font-style: italic;">
-                            Questions? Email us at <a href="mailto:dynamic.perception.lab.coimbra@gmail.com" style="color: #d4a574; text-decoration: none;">dynamic.perception.lab.coimbra@gmail.com</a>
+                            Questions? Email us at <a href="mailto:dynamic.perception.lab.coimbra@gmail.com" style="color: #ef5163; text-decoration: none;">dynamic.perception.lab.coimbra@gmail.com</a>
                         </p>
                     </div>
                 </div>
@@ -3448,8 +3458,8 @@ footer {
             <h2 class="section-title">Frequently Asked Questions</h2>
             
             <div style="display: grid; gap: 1.5rem;">
-                <div style="padding-left: 1.5rem; border-left: 4px solid #d4a574;">
-                    <h4 style="color: #c9a57b; font-size: 1.2rem; font-weight: 600; margin-bottom: 0.8rem;">
+                <div style="padding-left: 1.5rem; border-left: 4px solid #ef5163;">
+                    <h4 style="color: #f5949f; font-size: 1.2rem; font-weight: 600; margin-bottom: 0.8rem;">
                         What happens to my data?
                     </h4>
                     <p style="color: #f1f5f9; line-height: 1.8; margin: 0;">
@@ -3457,8 +3467,8 @@ footer {
                     </p>
                 </div>
                 
-                <div style="padding-left: 1.5rem; border-left: 4px solid #d4a574;">
-                    <h4 style="color: #c9a57b; font-size: 1.2rem; font-weight: 600; margin-bottom: 0.8rem;">
+                <div style="padding-left: 1.5rem; border-left: 4px solid #ef5163;">
+                    <h4 style="color: #f5949f; font-size: 1.2rem; font-weight: 600; margin-bottom: 0.8rem;">
                         Can I withdraw from a study?
                     </h4>
                     <p style="color: #f1f5f9; line-height: 1.8; margin: 0;">
@@ -3466,8 +3476,8 @@ footer {
                     </p>
                 </div>
                 
-                <div style="padding-left: 1.5rem; border-left: 4px solid #d4a574;">
-                    <h4 style="color: #c9a57b; font-size: 1.2rem; font-weight: 600; margin-bottom: 0.8rem;">
+                <div style="padding-left: 1.5rem; border-left: 4px solid #ef5163;">
+                    <h4 style="color: #f5949f; font-size: 1.2rem; font-weight: 600; margin-bottom: 0.8rem;">
                         How do I get compensated?
                     </h4>
                     <p style="color: #f1f5f9; line-height: 1.8; margin: 0;">
@@ -3475,8 +3485,8 @@ footer {
                     </p>
                 </div>
 
-                <div style="padding-left: 1.5rem; border-left: 4px solid #d4a574;">
-                    <h4 style="color: #c9a57b; font-size: 1.2rem; font-weight: 600; margin-bottom: 0.8rem;">
+                <div style="padding-left: 1.5rem; border-left: 4px solid #ef5163;">
+                    <h4 style="color: #f5949f; font-size: 1.2rem; font-weight: 600; margin-bottom: 0.8rem;">
                         What if I can't complete the full session?
                     </h4>
                     <p style="color: #f1f5f9; line-height: 1.8; margin: 0;">
@@ -3488,18 +3498,18 @@ footer {
 
         <!-- Contact CTA -->
         <section class="section" style="margin-top: 3rem;">
-           <div style="padding: 3rem 0; text-align: center; border-top: 1px solid rgba(212, 165, 116, 0.3);">
+           <div style="padding: 3rem 0; text-align: center; border-top: 1px solid rgba(239, 81, 99, 0.3);">
                
-                <h3 style="font-size: 2rem; font-weight: 300; margin-bottom: 1rem; color: #c9a57b;">
+                <h3 style="font-size: 2rem; font-weight: 300; margin-bottom: 1rem; color: #f5949f;">
                     Have Questions About Participating?
                 </h3>
-                <p style="font-size: 1.1rem; margin-bottom: 2rem; color: #d1fae5;">
+                <p style="font-size: 1.1rem; margin-bottom: 2rem; color: #fde4e8;">
                     We're here to help! Contact us for more information.
                 </p>
                 <a href="mailto:dynamic.perception.lab.coimbra@gmail.com" 
-                   style="display: inline-block; padding: 1rem 2.5rem; background: transparent; border: 2px solid #d4a574; color: #d4a574; text-decoration: none; border-radius: 12px; font-weight: 600; font-size: 1rem; transition: all 0.3s ease;"
-                   onmouseover="this.style.background='white'; this.style.color='#d4a574'; this.style.transform='translateY(-2px)'; this.style.boxShadow='0 8px 25px rgba(255,255,255,0.3)';"
-                   onmouseout="this.style.background='transparent'; this.style.color='white'; this.style.transform='translateY(0)'; this.style.boxShadow='none';">
+                   style="display: inline-block; padding: 1rem 2.5rem; background: transparent; border: 2px solid #ef5163; color: #ef5163; text-decoration: none; border-radius: 12px; font-weight: 600; font-size: 1rem; transition: all 0.3s ease;"
+                   onmouseover="this.style.background='white'; this.style.color='#ef5163'; this.style.transform='translateY(-2px)'; this.style.boxShadow='0 8px 25px rgba(255,255,255,0.3)';"
+                   onmouseout="this.style.background='transparent'; this.style.color='#ef5163'; this.style.transform='translateY(0)'; this.style.boxShadow='none';">
                     Contact Research Team
                 </a>
             </div>
