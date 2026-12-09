@@ -2035,6 +2035,17 @@ footer {
     height: auto;
     margin: 0 auto 1.5rem;
     border-radius: 12px;  /* l'immagine ha lo sfondo bianco: angoli arrotondati come i riquadri */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* anche l'immagine apre la cartella: si solleva un po' al passaggio del mouse */
+.lab-members-image-link {
+    display: block;
+}
+
+.lab-members-image-link:hover img {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 35px rgba(44, 127, 184, 0.45);
 }
 
 .lab-members-badge {
@@ -3491,7 +3502,10 @@ footer {
                  per chi ha già l'accesso: i permessi li decide Google Drive, non il sito.
                  Per cambiare l'immagine basta cambiare il percorso in src. -->
             <div class="lab-members-resource">
-                <img loading="lazy" decoding="async" src="assets/immaginerisorseprivate.png" width="664" height="664" alt="The intuitive physics system, distinct from spatial cognition, working memory, general reasoning and perceptual processes, measured efficiently by the Test of Intuitive Physics (TIP)">
+                <!-- l'immagine porta allo stesso link del pulsante qui sotto -->
+                <a href="https://drive.google.com/drive/folders/1pO8YSsZuJaqbXcGOoEtYfJdcLUuO_KMG?usp=drive_link" class="lab-members-image-link" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+                    <img loading="lazy" decoding="async" src="assets/immaginerisorseprivate.png" width="664" height="664" alt="The intuitive physics system, distinct from spatial cognition, working memory, general reasoning and perceptual processes, measured efficiently by the Test of Intuitive Physics (TIP)">
+                </a>
                 <div><span class="lab-members-badge">Lab members only</span></div>
                 <h3>Lab Members Area</h3>
                 <p>The lab's internal Google Drive folder.</p>
