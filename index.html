@@ -2018,92 +2018,6 @@ footer {
     border-bottom-color: #60a5fa;
 }
 
-/* ===== RESOURCES: area riservata ai membri del lab ===== */
-.lab-members-resource {
-    margin-top: 1.5rem;
-    padding: 2.5rem;
-    background: rgba(255, 255, 255, 0.03);
-    border: 1px dashed rgba(44, 127, 184, 0.5);
-    border-radius: 16px;
-    text-align: center;
-}
-
-.lab-members-resource img {
-    display: block;
-    width: 380px;
-    max-width: 85%;
-    height: auto;
-    margin: 0 auto 1.5rem;
-    border-radius: 12px;  /* l'immagine ha lo sfondo bianco: angoli arrotondati come i riquadri */
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
-
-/* anche l'immagine apre la cartella: si solleva un po' al passaggio del mouse */
-.lab-members-image-link {
-    display: block;
-}
-
-.lab-members-image-link:hover img {
-    transform: translateY(-4px);
-    box-shadow: 0 12px 35px rgba(44, 127, 184, 0.45);
-}
-
-.lab-members-badge {
-    display: inline-block;
-    margin-bottom: 1rem;
-    padding: 0.35rem 0.9rem;
-    border: 1px solid rgba(44, 127, 184, 0.6);
-    border-radius: 999px;
-    color: #93c5fd;
-    font-size: 0.75rem;
-    font-weight: 500;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-}
-
-.lab-members-resource h3 {
-    color: #2c7fb8;
-    font-size: 1.4rem;
-    font-weight: 300;
-    margin-bottom: 0.8rem;
-}
-
-.lab-members-resource p {
-    color: #f1f5f9;
-    font-size: 0.95rem;
-    line-height: 1.8;
-    max-width: 650px;
-    margin: 0 auto 1.5rem;
-}
-
-.lab-members-resource p.lab-members-note {
-    color: #94a3b8;
-    font-size: 0.85rem;
-    margin: 1.2rem auto 0;
-}
-
-.lab-members-note a {
-    color: #60a5fa;
-    text-decoration: none;
-}
-
-.lab-members-btn {
-    display: inline-block;
-    padding: 0.9rem 2.2rem;
-    border: 2px solid #2c7fb8;
-    border-radius: 12px;
-    color: #2c7fb8;
-    text-decoration: none;
-    font-weight: 500;
-    transition: all 0.3s ease;
-}
-
-.lab-members-btn:hover,
-.lab-members-btn:focus-visible {
-    background: #2c7fb8;
-    color: #ffffff;
-}
-
 /* ===== CONTACTS: messaggio dopo l'invio ===== */
 .Contacts-status {
     display: none;
@@ -3495,26 +3409,6 @@ footer {
                    target="_blank" rel="noopener">
                     Access TIP Stimuli &rarr;
                 </a>
-            </div>
-
-            <!-- AREA MEMBRI DEL LAB
-                 Il riquadro è visibile a tutti, ma la cartella Google Drive si apre solo
-                 per chi ha già l'accesso: i permessi li decide Google Drive, non il sito.
-                 Per cambiare l'immagine basta cambiare il percorso in src. -->
-            <div class="lab-members-resource">
-                <!-- l'immagine porta allo stesso link del pulsante qui sotto -->
-                <a href="https://drive.google.com/drive/folders/1pO8YSsZuJaqbXcGOoEtYfJdcLUuO_KMG?usp=drive_link" class="lab-members-image-link" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
-                    <img loading="lazy" decoding="async" src="immaginerisorseprivate.png" width="664" height="664" alt="The intuitive physics system, distinct from spatial cognition, working memory, general reasoning and perceptual processes, measured efficiently by the Test of Intuitive Physics (TIP)">
-                </a>
-                <div><span class="lab-members-badge">Lab members only</span></div>
-                <h3>Lab Members Area</h3>
-                <p>The lab's internal Google Drive folder.</p>
-                <a href="https://drive.google.com/drive/folders/1pO8YSsZuJaqbXcGOoEtYfJdcLUuO_KMG?usp=drive_link" class="lab-members-btn" target="_blank" rel="noopener">
-                    Open lab folder &rarr;
-                </a>
-                <p class="lab-members-note">
-                    Access is limited to lab members who have been added to the folder. If you are a lab member and cannot open it, write to <a href="mailto:dynamic.perception.lab.coimbra@gmail.com">dynamic.perception.lab.coimbra@gmail.com</a>.
-                </p>
             </div>
 
             <!-- TMS LAB AFFILIATION -->
